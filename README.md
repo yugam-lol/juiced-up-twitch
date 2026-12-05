@@ -54,8 +54,6 @@
 | **Scenes** | Stargazer, Lo-fi, Interlinked, Watcher, Topo, Mosaic, Dither |
 | **Seasonal** | Christmas, Candy Cane, Silent Night, Fireside |
 
-<p align="center"><img src=".github/media/t-christmas.jpg" /><br /><b>Christmas</b></p>
-
 <table>
   <tr>
     <td width="50%"><img src=".github/media/t-fireside.jpg" /><p align="center"><b>Fireside</b></p></td>
