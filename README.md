@@ -2,7 +2,9 @@
 
 A Chrome extension that upgrades Twitch: 32+ themes, a cleaner chat, a full settings dashboard, and listen-together music rooms.
 
-https://github.com/yugam-lol/juiced-up-twitch/raw/main/juiced-up-twitch.mp4
+[![Watch the release video](poster.jpg)](juiced-up-twitch.mp4)
+
+▶ [Watch the release video](juiced-up-twitch.mp4)
 
 ## Install
 1. Download this repo (Code → Download ZIP) and unzip it.
