@@ -54,6 +54,11 @@
 | **Scenes** | Stargazer, Lo-fi, Interlinked, Watcher, Topo, Mosaic, Dither |
 | **Seasonal** | Christmas, Candy Cane, Silent Night, Fireside |
 
+**Real screenshots, straight from a browser:**
+
+<p align="center"><img src=".github/media/real-christmas.jpg" /><br /><b>Christmas</b></p>
+<p align="center"><img src=".github/media/real-lofi.jpg" /><br /><b>Lo-fi</b></p>
+
 <table>
   <tr>
     <td width="50%"><img src=".github/media/t-fireside.jpg" /><p align="center"><b>Fireside</b></p></td>
@@ -189,5 +194,8 @@ Open the dashboard → <b>Home</b> → <b>Pause on this tab</b>, or switch it of
 © 2026 yugam-lol. **All rights reserved.**
 
 You can install and use Juiced Up Twitch for yourself. You can't copy, modify, redistribute, re-upload or sell it, or reuse its code, themes or art, without written permission. See [LICENSE](LICENSE).
+
+> [!NOTE]
+> Some screenshots here might make the themes look bad. That's the AI-made capture tool, not the extension. In your browser it looks really cool.
 
 <div align="center"><sub>Juiced Up Twitch is not affiliated with Twitch Interactive, Inc.</sub></div>
