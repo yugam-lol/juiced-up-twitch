@@ -5,7 +5,7 @@
 # Juiced Up Twitch
 
 **Make Twitch look and feel the way you want.**<br/>
-32+ themes · a smarter chat · listen-together music rooms · watch parties · one dashboard for all of it.
+32+ themes · a smarter chat · listen-together music rooms · watch parties · friends · one dashboard for all of it.
 
 [![Version](https://img.shields.io/badge/version-1.2.0-8f4bff?style=for-the-badge)](https://github.com/yugam-lol/juiced-up-twitch/releases/latest)
 [![Download](https://img.shields.io/badge/download-latest%20release-ff8d1f?style=for-the-badge&logo=github)](https://github.com/yugam-lol/juiced-up-twitch/releases/latest)
@@ -27,6 +27,7 @@
   - [A better chat](#-a-better-chat)
   - [Listen together](#-listen-together)
   - [Watch parties](#-watch-parties)
+  - [Friends & group chats](#-friends--group-chats)
   - [The dashboard](#-the-dashboard)
 - [Install](#-install)
 - [How to use it](#-how-to-use-it)
@@ -103,6 +104,16 @@ Watch YouTube videos **in sync** with chat, right where the stream would be.
 - YouTube-style controls, keyboard shortcuts and quality settings. The host controls play, pause and seeking; everyone controls their own volume.
 - It never covers a live stream. Anywhere else it plays as audio only, and leaving the channel ends the party.
 
+### 👥 Friends & group chats
+
+Add your friends and always know where they are on Twitch.
+
+- **Add friends by their Twitch name.** They get a request on their 👥 button at the top of Twitch and accept it from there.
+- **See who's online and what they're watching.** Click a friend to jump straight to the stream they're on.
+- **Group chats.** Make a group, name it and invite friends. Chat with them privately while you watch, on any channel.
+- Your friends list, groups and chat history are saved on your own computer.
+- Friends need Juiced Up Twitch too.
+
 ### 🧩 The dashboard
 
 Every setting in one place. Changes apply instantly, no reload.
@@ -139,7 +150,8 @@ Works in Chrome, Edge, Brave, Opera and other Chromium browsers.
 3. Pick a theme in **Themes**. Choose *Chat only* or *All of Twitch* at the top.
 4. Turn features on and off in **Chat**, **Filters**, **Clutter** and the rest.
 5. For music, click the **♫** button in the top bar → **Start a room** or **Start a public jam** → **Invite chat**.
-6. For a watch party, go to an offline channel → dashboard → **Watch together** → **Start a watch party**, then paste a YouTube link.
+6. For friends, click the **👥** button at the top of Twitch → type a friend's Twitch name → **Add**. Start a group chat from the same menu.
+7. For a watch party, go to an offline channel → dashboard → **Watch together** → **Start a watch party**, then paste a YouTube link.
 
 ## ⚙️ How it works
 
@@ -147,13 +159,15 @@ Works in Chrome, Edge, Brave, Opera and other Chromium browsers.
 - **Themes** are sets of colours, fonts and backdrops. Scene themes draw their animation on a lightweight layer behind the page. *Stream colour* themes sample the video into a tiny 48×27 image every few seconds, so they cost almost nothing.
 - **Emotes** come from the channel's 7TV, BTTV and FFZ sets plus their globals, and any emote seen in chat.
 - **Music rooms and watch parties:** the host's player is the source of truth. It sends the current song or video, position and time through a small relay, and everyone else's player stays in sync with it. The room code is the address of the room.
+- **Friends:** your identity is your Twitch username. Friend requests, who's online and group messages go through the same relay. A friend only sees which channel you're on while you're friends. Group ids are long and random, and messages from people who aren't in the group are dropped.
 - **Settings** are saved in your browser. They can also back up to Chrome sync so they follow you to other PCs.
 
 ## 🔒 Privacy
 
 - No account, no sign-up, no tracking, no ads.
 - Your Twitch username is read from twitch.tv in your own browser. It's only used for highlights, friends and showing your name in music rooms.
-- The relay only carries room, jam and friend messages, and only keeps the latest room state.
+- Only people you've accepted as friends can see that you're online and which channel you're watching.
+- The relay only carries room, jam, friend and group messages, and only keeps the latest room state.
 - Everything else stays on your computer.
 
 ## ❓ FAQ
