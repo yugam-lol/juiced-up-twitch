@@ -109,7 +109,7 @@ Watch YouTube videos **in sync** with chat, right where the stream would be.
 Add your friends and always know where they are on Twitch.
 
 - **Add friends by their Twitch name.** They get a request on their 👥 button at the top of Twitch and accept it from there.
-- **See who's online and what they're watching.** Click a friend to jump straight to the stream they're on.
+- **See who's online and what they're watching.** Hit ↗ next to a friend to jump to the stream they're on.
 - **Group chats.** Make a group, name it and invite friends. Chat with them privately while you watch, on any channel.
 - Your friends list, groups and chat history are saved on your own computer.
 - Friends need Juiced Up Twitch too.
