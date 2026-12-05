@@ -1,0 +1,93 @@
+{
+  "manifest_version": 3,
+  "name": "Juiced Up Twitch",
+  "version": "1.2.0",
+  "description": "Themes, filters, music rooms and quality-of-life upgrades for Twitch chat. Works alongside 7TV.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Juiced Up Twitch",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.twitch.tv/*",
+        "https://twitch.tv/*"
+      ],
+      "js": [
+        "src/shared/themes.js",
+        "src/shared/settings.js",
+        "src/shared/ambient.js",
+        "src/shared/bus.js",
+        "src/shared/cosmetics.js",
+        "src/content/irc.js",
+        "src/content/music.js",
+        "src/content/quick.js",
+        "src/content/enhance.js",
+        "src/content/badges.js",
+        "src/content/suggest.js",
+        "src/content/friends.js",
+        "src/content/linkprev.js",
+        "src/content/replyjump.js",
+        "src/content/xmas.js",
+        "src/content/scenes.js",
+        "src/content/decor.js",
+        "src/content/main.js"
+      ],
+      "css": [
+        "src/content/twitch.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.twitch.tv/*",
+        "https://twitch.tv/*"
+      ],
+      "js": [
+        "src/page/slate-bridge.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2",
+        "icons/*.png",
+        "src/settings/*",
+        "src/shared/*"
+      ],
+      "matches": [
+        "https://www.twitch.tv/*",
+        "https://twitch.tv/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "host_permissions": [
+    "https://www.youtube.com/oembed*",
+    "https://open.spotify.com/oembed*",
+    "https://open.spotify.com/track/*",
+    "https://www.youtube.com/results*",
+    "https://www.youtube.com/youtubei/*",
+    "https://www.youtube.com/playlist*",
+    "https://open.spotify.com/embed/*"
+  ]
+}

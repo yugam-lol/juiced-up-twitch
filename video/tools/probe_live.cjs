@@ -1,0 +1,20 @@
+const puppeteer = require(process.env.PPT);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const b = await puppeteer.launch({ executablePath: process.env.CHROME, headless: true, args: ['--window-size=1920,1080', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] });
+  const p = await b.newPage(); await p.setViewport({ width: 1920, height: 1080 });
+  await p.setUserAgent('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36');
+  await p.goto('https://www.twitch.tv/directory/all', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await sleep(10000);
+  const list = await p.evaluate(() => [...document.querySelectorAll('a[data-a-target="preview-card-image-link"]')].slice(0, 30).map((a) => [a.getAttribute('href'), (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40)]));
+  console.log(JSON.stringify(list));
+  const ch = process.argv[2] || (list[0] && list[0][0]);
+  await p.goto('https://www.twitch.tv' + (ch.startsWith('/') ? ch : '/' + ch), { waitUntil: 'domcontentloaded' });
+  await sleep(15000);
+  await p.evaluate(() => { for (const b of document.querySelectorAll('button')) { const t = (b.textContent || '').trim(); if (/^(Accept|Start Watching)$/i.test(t)) b.click(); } });
+  await sleep(4000);
+  const v = await p.evaluate(() => { const v = document.querySelector('video'); return v && { w: v.videoWidth, t: v.currentTime, paused: v.paused, err: v.error && v.error.code }; });
+  console.log(ch, JSON.stringify(v));
+  await p.screenshot({ path: process.argv[3] || 'probe-live.png' });
+  await b.close();
+})();

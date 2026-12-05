@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Juiced Up Twitch</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="bar">
+      <div class="brand"><img class="mark-img" src="../../icons/icon48.png" alt=""><span class="word">Juiced Up Twitch</span></div>
+      <div class="bar-right">
+        <button class="mode" id="mode" type="button" title="Light / dark"></button>
+        <label class="master" title="Turn everything on or off">
+          <span id="masterLabel">Enabled</span>
+          <span class="toggle"><input type="checkbox" id="enabled" /><i></i></span>
+        </label>
+        <button class="close" id="close" title="Close" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <aside class="side">
+      <div class="search"><input id="search" type="search" placeholder="Search…" autocomplete="off" /></div>
+      <nav id="nav"></nav>
+    </aside>
+
+    <main class="content" id="content"></main>
+
+    <footer class="foot">
+      <span>Juiced Up Twitch</span>
+      <span id="ver">v1.2.0</span>
+    </footer>
+  </div>
+  <script src="../shared/themes.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/cosmetics.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

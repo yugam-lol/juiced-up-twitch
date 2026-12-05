@@ -1,0 +1,806 @@
+/* Juiced Up Twitch — styles applied on top of Twitch's own chat (and 7TV's).
+ * Layout stays Twitch's; we change surfaces, type and finish. Palette comes from --btc-* (see themes.js). */
+
+@font-face { font-family: "BTC Manrope"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "BTC Space Grotesk"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "BTC DM Mono"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/dm-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "BTC DM Mono"; src: url("chrome-extension://__MSG_@@extension_id__/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+/* Fallbacks so looks also work on the untouched Twitch theme */
+:root {
+  --btc-acc: var(--btc-accent, #9147ff);
+  --btc-line: var(--btc-border, var(--color-border-base, #2f2f35));
+  --btc-row: color-mix(in srgb, var(--btc-bg3, var(--color-background-alt-2, #26262c)) 55%, var(--btc-bg, var(--color-background-base, #18181b)));
+  --btc-ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------------------------------------------------------------- type */
+html.btc-font .stream-chat, html.btc-font .chat-shell, html.btc-font .seventv-chat-list,
+html.btc-font .chat-line__message, html.btc-font .seventv-message { font-family: var(--btc-font) !important; }
+html.btc-fs .chat-line__message, html.btc-fs .chat-line__status, html.btc-fs .seventv-message, html.btc-fs .chat-line__message-container { font-size: var(--btc-fs) !important; }
+html.btc-fs { --seventv-chat-font-size: var(--btc-fs); }
+html.btc-bold .chat-line__message, html.btc-bold .seventv-chat-message-body { font-weight: 500; }
+
+/* ---------------------------------------------------------------- features */
+[data-btc-dup] { display: none !important; }
+.btc-stack {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  color: var(--btc-text, #efeff1);
+  font: 500 10.5px/17px "BTC DM Mono", ui-monospace, monospace;
+  letter-spacing: .04em;
+  vertical-align: middle;
+  cursor: help;
+}
+html.btc-light .btc-stack { border-color: rgba(0,0,0,.14); background: rgba(0,0,0,.05); }
+.btc-bump { animation: btcBump .35s var(--btc-ease); }
+@keyframes btcBump { 40% { transform: scale(1.3); } }
+
+[data-btc-hl="kw"] { background: color-mix(in srgb, var(--btc-acc) 14%, transparent) !important; box-shadow: inset 3px 0 0 var(--btc-acc); }
+[data-btc-hl="friend"] { box-shadow: inset 3px 0 0 color-mix(in srgb, var(--btc-acc) 55%, transparent); }
+
+html.btc-hide-bits [data-a-target="bits-button"], html.btc-hide-bits [data-test-selector="bits-button"] { display: none !important; }
+html.btc-hide-highlights [class*="community-highlight-stack"],
+html.btc-hide-highlights .sticky-community-highlight,
+html.btc-hide-highlights [class*="hypeTrainBanner"],
+html.btc-hide-highlights [class*="hype-train"],
+html.btc-hide-highlights [class*="HypeTrain"],
+html.btc-hide-highlights .paid-pinned-chat-message-list,
+html.btc-hide-highlights [class*="pinned-chat"] { display: none !important; }
+html.btc-hide-points .community-points-summary { display: none !important; }
+
+/* ================================================================
+   LOOKS — what rows look like. (flat = Twitch's own, no rules)
+   native rows: .chat-line__message  ·  7TV rows: .seventv-chat-message-background
+   ================================================================ */
+html.btc-look-cards .chat-line__message {
+  margin: 3px 10px !important;
+  padding: 7px 12px !important;
+  border: 1px solid var(--btc-line);
+  border-radius: var(--btc-radius) !important;
+  background: var(--btc-row) !important;
+  transition: border-color .2s ease;
+}
+html.btc-look-cards .chat-line__message:hover { border-color: color-mix(in srgb, var(--btc-acc) 50%, var(--btc-line)); }
+html.btc-look-cards .seventv-message { padding: 3px 10px !important; }
+html.btc-look-cards .seventv-chat-message-background {
+  padding: 7px 12px !important;
+  border: 1px solid var(--btc-line);
+  border-radius: var(--btc-radius) !important;
+  background: var(--btc-row) !important;
+}
+
+html.btc-look-lines .chat-line__message { padding: 6px 16px !important; border-bottom: 1px solid var(--btc-line); }
+html.btc-look-lines .seventv-message { padding: 0 !important; }
+html.btc-look-lines .seventv-chat-message-background { padding: 6px 16px !important; border-bottom: 1px solid var(--btc-line); }
+html.btc-look-lines .chat-line__message:hover, html.btc-look-lines .seventv-chat-message-background:hover { background: color-mix(in srgb, var(--btc-acc) 6%, transparent) !important; }
+
+html.btc-look-glass .chat-line__message {
+  margin: 3px 10px !important;
+  padding: 7px 12px !important;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--btc-radius) !important;
+  background: rgba(255,255,255,.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+html.btc-look-glass .seventv-message { padding: 3px 10px !important; }
+html.btc-look-glass .seventv-chat-message-background {
+  padding: 7px 12px !important;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: var(--btc-radius) !important;
+  background: rgba(255,255,255,.06) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+html.btc-look-glass .chat-line__message:hover, html.btc-look-glass .seventv-chat-message-background:hover { background: rgba(255,255,255,.1) !important; }
+html.btc-look-glass .chat-author__display-name, html.btc-look-glass .seventv-chat-user-username { text-shadow: 0 1px 8px rgba(0,0,0,.45); }
+
+/* every non-flat look: mono timestamps, matching input box (the REAL box is .chat-wysiwyg-input-box) */
+html.btc-look-cards .chat-line__timestamp, html.btc-look-lines .chat-line__timestamp, html.btc-look-glass .chat-line__timestamp,
+html.btc-look-cards .seventv-chat-message-timestamp, html.btc-look-lines .seventv-chat-message-timestamp, html.btc-look-glass .seventv-chat-message-timestamp {
+  font-family: var(--btc-mono) !important; font-size: 10.5px !important; letter-spacing: .03em;
+}
+html.btc-look-cards .chat-wysiwyg-input-box, html.btc-look-glass .chat-wysiwyg-input-box { border-radius: var(--btc-radius) !important; }
+html.btc-look-glass .chat-wysiwyg-input-box { background: rgba(255,255,255,.07) !important; }
+html.btc-look-lines .chat-wysiwyg-input-box { border-radius: 6px !important; }
+
+/* ---------------------------------------------------------------- CINEMA type (editorial) */
+html.btc-type-cinema .stream-chat-header h2,
+html.btc-type-cinema [data-test-selector="chat-room-header-label"] {
+  font: 400 11px/1 var(--btc-mono) !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: var(--btc-muted) !important;
+}
+html.btc-type-cinema .chat-author__display-name, html.btc-type-cinema .seventv-chat-user-username { font-family: var(--btc-display) !important; font-weight: 600 !important; letter-spacing: -.01em; }
+html.btc-type-cinema .chat-wysiwyg-input-box { border: 1px solid var(--btc-border) !important; }
+html.btc-type-cinema [data-a-target="chat-send-button"] {
+  border-radius: 999px !important;
+}
+html.btc-type-cinema [data-a-target="chat-send-button"] * { color: inherit !important; }
+
+/* ---------------------------------------------------------------- BACKDROP (blurred stream / your image) */
+.btc-amb { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.btc-amb-fixed { position: fixed; }
+.btc-amb-img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.4s linear; will-change: opacity; }
+.btc-amb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,8,10,.22), rgba(8,8,10,.5)); }
+html.btc-backdrop.btc-scope-chat .stream-chat, html.btc-backdrop.btc-scope-chat .chat-shell { isolation: isolate; }
+html.btc-backdrop .stream-chat-header, html.btc-backdrop .chat-input { box-shadow: inset 0 -1px 0 rgba(255,255,255,.07); }
+
+html.btc-backdrop.btc-scope-whole .top-nav__menu,
+html.btc-backdrop.btc-scope-whole .side-nav,
+html.btc-backdrop.btc-scope-whole .channel-root__right-column,
+html.btc-backdrop.btc-scope-whole .channel-info-content {
+  background: rgba(11,11,13,.5) !important;
+}
+html.btc-backdrop.btc-scope-whole .stream-chat, html.btc-backdrop.btc-scope-whole .chat-shell { background: transparent !important; }
+
+/* ---------------------------------------------------------------- CHRISTMAS (canvases are drawn live by xmas.js, BEHIND the content) */
+.btc-garland { position: absolute; left: 0; right: 0; top: 0; width: 100%; pointer-events: none; z-index: 5; }
+.btc-garland-video { top: auto; bottom: 0; z-index: 3; transition: opacity .3s ease; }
+.video-player__container:hover .btc-garland-video, .video-player:hover .btc-garland-video { opacity: 0; }   /* get out of the way of the player controls */
+.btc-snowfall { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1; }   /* page snow: behind everything */
+.btc-snowfall-page { position: fixed; }
+.btc-snow-chat { z-index: 4; }                                                                               /* chat snow: small flakes over the chat so you can see it */
+html.btc-xmas .stream-chat, html.btc-xmas .chat-shell { isolation: isolate; }
+html.btc-xmas .stream-chat-header { background: linear-gradient(90deg, rgba(214,69,93,.16), rgba(228,181,83,.06) 50%, rgba(46,139,87,.16)), var(--btc-bg2) !important; }
+html.btc-xmas .stream-chat-header h2::before, html.btc-xmas [data-test-selector="chat-room-header-label"]::before { content: '❄ '; color: var(--btc-acc); }
+
+/* ---------------------------------------------------------------- settings opener + movable window */
+.btc-open {
+  width: 30px; height: 30px;
+  margin-right: 4px;
+  display: inline-grid; place-items: center;
+  border: 0; border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-base, #efeff1);
+  font: 700 14px/1 "BTC Space Grotesk", "Space Grotesk", Inter, sans-serif;
+  cursor: pointer;
+}
+.btc-open:hover { background: var(--color-background-button-text-hover, rgba(255,255,255,.1)); }
+.btc-win {
+  position: fixed;
+  z-index: 10000;
+  width: 880px; height: 600px;
+  min-width: 560px; min-height: 380px;
+  max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+  overflow: hidden;
+  border: 1px solid rgba(38,37,30,.18);
+  border-radius: 12px;
+  background: #F7F7F4;
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  animation: btcFadeIn .2s ease both;
+}
+.btc-win iframe { display: block; width: 100%; height: 100%; border: 0; }
+@keyframes btcFadeIn { from { opacity: 0; } }
+.btc-win.btc-dragging iframe { pointer-events: none; }
+.btc-grab { position: absolute; left: 0; top: 0; right: 230px; height: 52px; cursor: grab; z-index: 2; }
+.btc-win.btc-dragging .btc-grab { cursor: grabbing; }
+.btc-grip { position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; cursor: nwse-resize; z-index: 2; background: linear-gradient(135deg, transparent 55%, rgba(38,37,30,.3) 55% 62%, transparent 62% 72%, rgba(38,37,30,.3) 72% 79%, transparent 79%); }
+
+/* ---------------------------------------------------------------- filters / roles / clutter (more) */
+[data-btc-hide] { display: none !important; }
+html.btc-role [data-btc-role="moderator"] { box-shadow: inset 3px 0 0 #00ad03; }
+html.btc-role [data-btc-role="vip"] { box-shadow: inset 3px 0 0 #e005b9; }
+html.btc-role [data-btc-role="broadcaster"] { box-shadow: inset 3px 0 0 #e91916; }
+html.btc-hide-notices .user-notice-line { display: none !important; }
+html.btc-hide-recs .side-nav-section[aria-label="Recommended Channels"], html.btc-hide-recs .side-nav-section[aria-label="Live Channels"] { display: none !important; }
+
+/* ---------------------------------------------------------------- music: invite button + floating player */
+.btc-join {
+  margin-left: 6px; padding: 2px 10px;
+  border: 1px solid color-mix(in srgb, var(--btc-acc) 60%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--btc-acc) 18%, transparent);
+  color: var(--color-text-base, #efeff1);
+  font: 600 11.5px/1.6 var(--btc-font, inherit);
+  cursor: pointer; vertical-align: middle;
+}
+.btc-join:hover { background: color-mix(in srgb, var(--btc-acc) 32%, transparent); }
+
+/* ---- Juiced Up mini player. Everything reset so Twitch's own CSS can't push it around. ---- */
+.jt-mini, .jt-mini * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; line-height: normal; letter-spacing: normal; text-transform: none; }
+.jt-mini {
+  position: fixed; left: 16px; bottom: 16px; z-index: 9500;
+  width: 360px; height: 64px;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 10px 10px 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  background: rgba(20,20,23,.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  color: #f3f0ea;
+  font: 500 12px/1.3 "BTC Manrope", Manrope, Inter, system-ui, sans-serif;
+  overflow: visible;
+}
+.jt-cover { position: relative; flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #2a2a2e; }
+/* the YouTube player sits under the cover art: playing, sized normally, just not shown */
+.jt-frame { position: absolute; left: 0; top: 0; width: 200px; height: 200px; }
+.jt-frame iframe { width: 200px; height: 200px; border: 0; display: block; }
+.jt-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.jt-mini.is-idle .jt-cover img { display: none; }
+.jt-mini.needs-tap .jt-cover img { opacity: .55; }
+.jt-eq { position: absolute; left: 6px; bottom: 6px; display: none; gap: 2px; align-items: flex-end; height: 12px; pointer-events: none; }
+.jt-eq i { width: 3px; height: 100%; border-radius: 2px; background: #fff; box-shadow: 0 0 4px rgba(0,0,0,.6); transform-origin: bottom; animation: jtEq .9s ease-in-out infinite; }
+.jt-eq i:nth-child(2) { animation-delay: -.3s; } .jt-eq i:nth-child(3) { animation-delay: -.6s; }
+.jt-mini.is-playing .jt-eq { display: flex; }
+@keyframes jtEq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
+
+.jt-meta { flex: 1; min-width: 0; cursor: grab; user-select: none; }
+.jt-title { font-weight: 700; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-sub { margin-top: 2px; color: #8f8c91; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-mini.needs-tap .jt-sub { color: #ffd477; }
+
+.jt-ctl { flex: none; display: flex; align-items: center; gap: 2px; }
+.jt-b { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: transparent; color: #bdb9bf; cursor: pointer; transition: background .15s, color .15s, transform .15s; }
+.jt-b:hover { background: rgba(255,255,255,.08); color: #fff; }
+.jt-b svg { display: block; }
+.jt-play { width: 34px; height: 34px; background: #f3f0ea; color: #111; margin-right: 2px; }
+.jt-play:hover { background: #fff; color: #000; transform: scale(1.05); }
+.jt-mini:not(.is-host) .jt-play, .jt-mini:not(.is-host) .jt-next { display: none; }
+
+.jt-volwrap { position: relative; }
+.jt-volpop {
+  position: absolute; right: -6px; bottom: calc(100% + 10px);
+  width: 132px; padding: 10px 12px;
+  border: 1px solid rgba(255,255,255,.08); border-radius: 12px;
+  background: rgba(20,20,23,.97);
+  box-shadow: 0 12px 30px rgba(0,0,0,.5);
+  opacity: 0; transform: translateY(4px); pointer-events: none;
+  transition: opacity .15s, transform .15s;
+}
+.jt-volpop::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }   /* hover bridge */
+.jt-volwrap:hover .jt-volpop { opacity: 1; transform: none; pointer-events: auto; }
+.jt-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); outline: none; cursor: pointer; }
+.jt-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #f3f0ea; border: 0; }
+.jt-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #f3f0ea; border: 0; }
+
+/* minimized: just the spinning-ish cover bubble, click it to open again */
+.jt-mini.is-min { width: 52px; height: 52px; padding: 4px; border-radius: 50%; gap: 0; }
+.jt-mini.is-min .jt-frame { pointer-events: none; }
+.jt-mini.is-min .jt-cover { width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.jt-mini.is-min .jt-meta, .jt-mini.is-min .jt-ctl, .jt-mini.is-min .jt-prog, .jt-mini.is-min .jt-sp { display: none; }
+.jt-mini.is-min.is-playing .jt-cover { box-shadow: 0 0 0 2px #f3f0ea; }
+.jt-mini.is-host .jt-prog { cursor: pointer; height: 4px; bottom: -1px; }
+.jt-prog { position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 2px; background: rgba(255,255,255,.06); overflow: hidden; }
+.jt-prog i { display: block; height: 100%; width: 0; background: rgba(243,240,234,.85); transition: width 1s linear; }
+.jt-mini.is-idle .jt-prog { display: none; }
+
+/* Spotify fallback (only when a Spotify song couldn't be matched on YouTube): its player opens above the bar */
+.jt-sp { display: none; position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); height: 80px; border-radius: 12px; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.jt-sp iframe { width: 100%; height: 80px; border: 0; display: block; }
+.jt-mini.is-sp .jt-sp { display: block; }
+
+/* ---- 🎵 quick button (channel header, next to Follow) + its panel ---- */
+.jt-qbtn { position: relative; display: inline-grid; place-items: center; width: 36px; height: 30px; margin-right: 8px; border: 0; border-radius: 6px; background: var(--color-background-button-secondary-default, rgba(83,83,95,.38)); color: var(--color-text-button-secondary, #efeff1); cursor: pointer; flex: none; align-self: center; }
+.jt-qbtn:hover { background: var(--color-background-button-secondary-hover, rgba(83,83,95,.55)); }
+.jt-qdot { position: absolute; top: 4px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; display: none; box-shadow: 0 0 0 2px var(--color-background-base, #18181b); }
+.jt-qbtn.is-live .jt-qdot { display: block; }
+.jt-qbtn.is-live.is-playing .jt-qdot { animation: jtPulse 1.6s ease-in-out infinite; }
+@keyframes jtPulse { 50% { opacity: .35; } }
+
+.jt-qpop, .jt-qpop * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; line-height: 1.35; letter-spacing: normal; text-transform: none; }
+.jt-qpop { position: fixed; z-index: 9600; width: 340px; padding: 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; background: rgba(20,20,23,.98); box-shadow: 0 18px 50px rgba(0,0,0,.55); color: #f3f0ea; font: 500 12.5px "BTC Manrope", Manrope, Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 10px; }
+.jt-qh { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13.5px; }
+.jt-qh code { font-family: "BTC DM Mono", "DM Mono", ui-monospace, monospace; font-size: 12px; color: #ffd477; }
+.jt-qppl { font-weight: 600; color: #bdb9bf; font-size: 12px; cursor: default; }
+.jt-qbig { height: 40px; border-radius: 10px; background: #f3f0ea; color: #111; font-weight: 700; cursor: pointer; }
+.jt-qbig:hover { background: #fff; }
+.jt-qor { text-align: center; color: #8f8c91; font-size: 11.5px; }
+.jt-qrow { display: flex; gap: 8px; }
+.jt-qrow input { flex: 1; min-width: 0; height: 34px; padding: 0 11px; border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08); outline: none; }
+.jt-qrow input:focus { border-color: rgba(255,255,255,.25); }
+.jt-qcode { font-family: "BTC DM Mono", "DM Mono", ui-monospace, monospace; }
+.jt-qsec { height: 34px; padding: 0 12px; border-radius: 9px; background: rgba(255,255,255,.08); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.jt-qsec:hover { background: rgba(255,255,255,.14); }
+.jt-qdanger:hover { background: rgba(255,80,80,.2); color: #ff9a9a; }
+.jt-qnote { color: #8f8c91; font-size: 12px; }
+.jt-qnow { display: flex; align-items: center; gap: 10px; }
+.jt-qnow img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: none; background: #2a2a2e; }
+.jt-qnow > div { flex: 1; min-width: 0; }
+.jt-qnow b, .jt-qres b { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qnow small, .jt-qres small { display: block; color: #8f8c91; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qic { width: 30px; height: 30px; border-radius: 50%; background: transparent; cursor: pointer; font-size: 13px; flex: none; }
+.jt-qic:hover { background: rgba(255,255,255,.1); }
+.jt-qprog { height: 3px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+.jt-qprog i { display: block; height: 100%; width: 0; background: #f3f0ea; transition: width 1s linear; }
+.jt-qres { display: flex; align-items: center; gap: 10px; padding: 6px; margin: 0 -6px; border-radius: 9px; cursor: pointer; }
+.jt-qres:hover { background: rgba(255,255,255,.06); }
+.jt-qres img { width: 56px; height: 32px; border-radius: 6px; object-fit: cover; flex: none; }
+.jt-qres > div { flex: 1; min-width: 0; }
+.jt-qres span { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.08); font-weight: 700; flex: none; }
+.jt-qres.is-added span { background: #3ddc84; color: #0b0b0d; }
+.jt-qfoot { display: flex; align-items: center; gap: 6px; padding-top: 4px; border-top: 1px solid rgba(255,255,255,.06); }
+.jt-qfoot .jt-qsec { height: 30px; font-size: 12px; }
+.jt-qmut { color: #8f8c91; font-size: 11.5px; }
+
+/* hidden floating player: moved off-screen (not display:none, so the song keeps playing) */
+.jt-mini.is-hidden { left: -10000px !important; top: 0 !important; bottom: auto !important; }
+.jt-qfoot { flex-wrap: wrap; row-gap: 6px; }
+
+.jt-qh { cursor: grab; user-select: none; }
+.jt-qh:active { cursor: grabbing; }
+/* page-side sliders (mini player volume) to match */
+.jt-range { height: 4px !important; background: linear-gradient(90deg, #f3f0ea var(--p, 70%), rgba(255,255,255,.14) var(--p, 70%)) !important; }
+
+/* ---- 🎵 extras: channel-room banner, reactions, votes, options, saved lists, toast, floating emoji ---- */
+.jt-qbtn.is-avail .jt-qdot { display: block; background: #ffd477; animation: jtPulse 1.6s ease-in-out infinite; }
+.jt-qlive { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 10px; background: rgba(255,212,119,.08); border: 1px solid rgba(255,212,119,.2); }
+.jt-qlive > div { flex: 1; min-width: 0; }
+.jt-qlive b, .jt-toast b { display: block; font-weight: 700; }
+.jt-qlive small, .jt-toast small { display: block; color: #8f8c91; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qbig.jt-qsm { height: 32px; padding: 0 14px; flex: none; }
+.jt-qreact { display: flex; align-items: center; gap: 2px; }
+.jt-qe { width: 30px; height: 30px; border-radius: 8px; background: transparent; cursor: pointer; font-size: 16px; transition: transform .12s, background .12s; }
+.jt-qe:hover { background: rgba(255,255,255,.08); transform: scale(1.15); }
+.jt-qvote { height: 30px; font-size: 12px; }
+.jt-qvote.is-on { background: rgba(255,80,80,.18); color: #ff9a9a; }
+.jt-qopts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; color: #bdb9bf; font-size: 12px; }
+.jt-qopts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.jt-qopts input { appearance: auto !important; width: 14px; height: 14px; accent-color: #f3f0ea; margin: 0; }
+.jt-qlink { background: transparent; color: #f3f0ea; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.25); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qlink small { color: #8f8c91; font-weight: 500; }
+.jt-qsaved { display: flex; flex-direction: column; gap: 4px; max-height: 150px; overflow: auto; }
+.jt-qsv { display: flex; align-items: center; gap: 6px; }
+.jt-qsv .jt-qlink { flex: 1; min-width: 0; padding: 4px 0; text-decoration: none; }
+.jt-qsv .jt-qlink:hover { color: #fff; }
+.jt-qx { width: 24px; height: 24px; border-radius: 50%; background: transparent; color: #8f8c91; cursor: pointer; flex: none; }
+.jt-qx:hover { background: rgba(255,255,255,.1); color: #fff; }
+
+.jt-toast, .jt-toast * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; line-height: 1.35; }
+.jt-toast { position: fixed; top: 60px; right: 16px; z-index: 9700; width: 320px; display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 10px; border-radius: 6px; background: var(--color-background-base, #18181b); border: 1px solid var(--color-border-base, rgba(255,255,255,.1)); box-shadow: 0 4px 16px rgba(0,0,0,.45); color: var(--color-text-base, #efeff1); font: 400 13px/1.3 Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif; animation: jtIn .2s ease-out; }
+.jt-toast > div { flex: 1; min-width: 0; }
+.jt-tic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 4px; background: rgba(145,71,255,.18); color: var(--jt-accent, #F54E00); font-size: 15px; font-weight: 700; }
+.jt-toast b { font-weight: 600 !important; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-toast small { font-size: 12px !important; color: var(--color-text-alt-2, #adadb8) !important; }
+.jt-tbtn { flex: none; height: 30px; padding: 0 10px !important; border-radius: 4px; background: var(--jt-accent, #F54E00) !important; color: #fff !important; font-weight: 600 !important; font-size: 13px; cursor: pointer; }
+.jt-tbtn:hover { background: var(--jt-accent, #F54E00) !important; }
+.jt-tx { flex: none; width: 24px; height: 24px; border-radius: 4px; background: none; color: var(--color-text-alt-2, #adadb8) !important; cursor: pointer; font-size: 12px; }
+.jt-tx:hover { background: var(--color-background-button-text-hover, rgba(83,83,95,.48)); color: var(--color-text-base, #efeff1) !important; }
+@keyframes jtIn { from { opacity: 0; transform: translateY(-8px); } }
+
+.jt-float { position: fixed; z-index: 9800; pointer-events: none; display: flex; flex-direction: column; align-items: center; animation: jtFloat 2.4s ease-out forwards; }
+.jt-float span { font-size: 26px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.5)); }
+.jt-float small { font: 700 10px "BTC Manrope", Manrope, system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.6); padding: 1px 6px; border-radius: 6px; margin-top: 2px; }
+@keyframes jtFloat { 0% { opacity: 0; transform: translateY(0) scale(.6); } 15% { opacity: 1; transform: translateY(-20px) scale(1.1); } 100% { opacity: 0; transform: translateY(-120px) scale(1); } }
+/* 🎵 button: next to the heart, or floating after you drag it */
+.jt-qbtn.is-float { position: fixed !important; z-index: 9400; margin: 0 !important; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.jt-qbtn.is-drag { cursor: grabbing; opacity: .85; }
+.jt-qbtn.is-float { background: #26262c !important; color: #efeff1 !important; } .jt-qbtn.is-float:hover { background: #33333b !important; }
+/* in Twitch's row: copy the heart / bell buttons exactly (pill, Twitch's own colour tokens) */
+.jt-qbtn:not(.is-float) { width: 40px; height: 30px; margin-right: 10px; border-radius: 9999px; background: var(--color-background-button-secondary-default, rgba(83,83,95,.38)); color: var(--color-text-button-secondary, #efeff1); transition: background .1s; }
+.jt-qbtn:not(.is-float):hover { background: var(--color-background-button-secondary-hover, rgba(83,83,95,.48)); }
+.jt-qbtn:not(.is-float):active { background: var(--color-background-button-secondary-active, rgba(83,83,95,.55)); }
+.jt-qbtn:focus-visible { outline: 2px solid var(--color-border-input-focus, var(--jt-accent, #F54E00)); outline-offset: 2px; }
+
+/* Juiced Up button in Twitch's row: same size and shape as Twitch's own secondary buttons */
+.jt-jbtn { padding: 0 !important; }
+.jt-jbtn img { width: 20px; height: 20px; display: block; pointer-events: none; }
+.jt-jbtn .jt-qdot { display: none !important; }
+
+/* top-bar icons: same as Twitch's Inbox / Whispers icons (no fill, square hover) */
+.jt-nav:not(.is-float) { position: relative; display: inline-grid; place-items: center; width: 30px !important; height: 30px !important; margin: 0 5px !important; padding: 0 !important; border: 0; border-radius: var(--border-radius-medium, 4px) !important; background: transparent !important; color: var(--color-fill-button-icon, #efeff1) !important; cursor: pointer; flex: none; align-self: center; }
+.jt-nav:not(.is-float):hover { background: var(--color-background-button-text-hover, rgba(83,83,95,.48)) !important; }
+.jt-nav:not(.is-float):active { background: var(--color-background-button-text-active, rgba(83,83,95,.55)) !important; }
+.jt-nav:not(.is-float) svg { width: 20px; height: 20px; }
+.jt-nav .jt-qdot { top: 3px; right: 3px; }
+
+/* 🧃 Juicer badge: same size and spacing as Twitch's 18px chat badges */
+.jt-badge { display: inline-block; width: 18px; height: 18px; margin: 0 3px 0 0; vertical-align: middle; position: relative; top: -1px; cursor: default; }
+.jt-badge img { width: 18px; height: 18px; display: block; }
+
+/* ---- emote suggestions above the chat box ---- */
+.jt-sug, .jt-sug * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; line-height: 1.3; }
+.jt-sug { position: fixed; z-index: 9900; padding: 6px; border-radius: 10px; background: var(--color-background-base, #18181b); border: 1px solid var(--color-border-base, rgba(255,255,255,.1)); box-shadow: 0 -8px 30px rgba(0,0,0,.45); color: var(--color-text-base, #efeff1); font: 500 13px Inter, "Roobert", system-ui, sans-serif; }
+.jt-sug-h { padding: 4px 8px 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-alt-2, #adadb8); }
+.jt-sug-r { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 6px; cursor: pointer; }
+.jt-sug-r.on { background: var(--color-background-interactable-hover, rgba(83,83,95,.38)); }
+.jt-sug-r img { width: 28px; height: 28px; object-fit: contain; flex: none; }
+.jt-sug-r b { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-sug-r small { font-size: 10.5px; font-weight: 700; color: var(--color-text-alt-2, #adadb8); opacity: .8; }
+.jt-sug-f { padding: 6px 8px 2px; margin-top: 4px; border-top: 1px solid var(--color-border-base, rgba(255,255,255,.08)); font-size: 11px; color: var(--color-text-alt-2, #adadb8); }
+.jt-sug-f kbd { display: inline-block; min-width: 16px; padding: 0 4px; margin: 0 1px; border-radius: 4px; background: rgba(255,255,255,.08); font: 600 10px/16px ui-monospace, monospace; text-align: center; }
+
+/* ---- friends: 👥 button, menu, group chat panel ---- */
+.jt-fbtn .jt-fcount { position: absolute; top: -2px; right: -3px; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 8px; background: #e91916; color: #fff; font: 700 10px/15px Inter, system-ui, sans-serif; font-style: normal; text-align: center; }
+.jt-fbtn .jt-fcount[hidden] { display: none; }
+.jt-fmenu, .jt-fmenu *, .jt-gc, .jt-gc *, .jt-lp, .jt-lp * { box-sizing: border-box; margin: 0; padding: 0; border: 0; font: inherit; color: inherit; line-height: 1.35; }
+.jt-fmenu { position: fixed; z-index: 9950; width: 300px; max-height: min(560px, calc(100vh - 70px)); overflow: auto; padding: 6px; border-radius: 10px; background: var(--color-background-base, #18181b); border: 1px solid var(--color-border-base, rgba(255,255,255,.1)); box-shadow: 0 10px 34px rgba(0,0,0,.5); color: var(--color-text-base, #efeff1); font: 500 13px Inter, "Roobert", system-ui, sans-serif; }
+.jt-fh { padding: 8px 8px 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--color-text-alt-2, #adadb8); }
+.jt-fi { display: flex; align-items: center; gap: 9px; width: 100%; padding: 6px 8px; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
+.jt-fi:hover { background: var(--color-background-interactable-hover, rgba(83,83,95,.38)); }
+.jt-ff { cursor: default; }
+.jt-fav { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(145,71,255,.28); color: #fff; font-weight: 700; font-size: 12px; }
+.jt-ft { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.jt-ft b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-ft small { font-size: 11.5px; color: var(--color-text-alt-2, #adadb8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-fun { flex: none; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #9147ff; color: #fff; font: 700 11px/18px Inter, system-ui, sans-serif; font-style: normal; text-align: center; }
+.jt-fdot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #53535f; }
+.jt-fdot.on { background: #00c853; box-shadow: 0 0 0 3px rgba(0,200,83,.18); }
+.jt-fl { flex: none; padding: 4px 8px; border-radius: 5px; background: rgba(255,255,255,.08); font-weight: 600; font-size: 12px; cursor: pointer; text-decoration: none; }
+.jt-fl:hover { background: rgba(255,255,255,.16); }
+.jt-frow { display: flex; gap: 6px; padding: 8px 8px 2px; margin-top: 4px; border-top: 1px solid var(--color-border-base, rgba(255,255,255,.08)); }
+.jt-fin { flex: 1; min-width: 0; padding: 6px 9px; border-radius: 6px; background: var(--color-background-input, rgba(255,255,255,.06)); border: 1px solid var(--color-border-input, rgba(255,255,255,.12)); outline: none; }
+.jt-fin:focus { border-color: #9147ff; }
+.jt-fe { padding: 4px 8px 6px; font-size: 12px; color: var(--color-text-alt-2, #adadb8); }
+.jt-fe:empty { display: none; }
+.jt-gc { position: fixed; z-index: 1000; display: flex; flex-direction: column; overflow: hidden; background: var(--color-background-base, #18181b); color: var(--color-text-base, #efeff1); font: 400 13px/20px Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.jt-gc:not(.is-docked) { border-radius: 6px; border: 1px solid var(--color-border-base, rgba(255,255,255,.1)); box-shadow: 0 4px 16px rgba(0,0,0,.45); z-index: 9940; }
+.jt-gch { flex: none; display: flex; align-items: center; height: 50px; padding: 0 10px; border-bottom: 1px solid var(--color-border-base, rgba(255,255,255,.1)); }
+.jt-gcb { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 4px; background: none; color: var(--color-fill-button-icon, #efeff1); cursor: pointer; }
+.jt-gcb:hover { background: var(--color-background-button-text-hover, rgba(83,83,95,.48)); }
+.jt-gcsp { visibility: hidden; }
+.jt-gctl { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; line-height: 1.2; }
+.jt-gctl b { max-width: 100%; font-size: 13px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-gctl small { font-size: 11px; color: var(--color-text-alt-2, #adadb8); }
+.jt-gcl { flex: 1; overflow-y: auto; padding: 10px 0; }
+.jt-gcwel { padding: 5px 20px 8px; color: var(--color-text-alt-2, #adadb8); }
+.jt-gcm { padding: 5px 20px; word-wrap: break-word; }
+.jt-gcm:hover { background: var(--color-background-alt, rgba(255,255,255,.04)); }
+.jt-gcm b { font-weight: 700; }
+.jt-gct { margin-right: 5px; font-size: 12px; color: var(--color-text-alt-2, #adadb8); }
+.jt-gcf { flex: none; padding: 0 10px 10px; }
+.jt-gci { display: block; width: 100%; height: 40px; padding: 0 10px !important; border-radius: 6px !important; background: var(--color-background-input, rgba(255,255,255,.06)) !important; border: 2px solid var(--color-border-input, rgba(255,255,255,.12)) !important; color: var(--color-text-input, #efeff1); font-size: 13px; outline: none; transition: border-color .1s, background .1s; }
+.jt-gci:hover { border-color: var(--color-border-input-hover, rgba(255,255,255,.25)) !important; }
+.jt-gci:focus { border-color: #9147ff !important; background: var(--color-background-input-focus, #000) !important; }
+.jt-gcf2 { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.jt-gcpriv { font-size: 12px; color: var(--color-text-alt-2, #adadb8); }
+.jt-gcsend { height: 30px; padding: 0 10px !important; border-radius: 4px; background: #9147ff; color: #fff !important; font-weight: 600 !important; cursor: pointer; }
+.jt-gcsend:hover { background: #772ce8; }
+/* ---- link previews in chat ---- */
+.jt-lp { position: fixed; z-index: 9960; visibility: hidden; width: 300px; border-radius: 10px; overflow: hidden; background: var(--color-background-base, #18181b); border: 1px solid var(--color-border-base, rgba(255,255,255,.12)); box-shadow: 0 10px 30px rgba(0,0,0,.5); color: var(--color-text-base, #efeff1); font: 500 13px Inter, "Roobert", system-ui, sans-serif; pointer-events: none; }
+.jt-lp img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; background: #000; }
+.jt-lp.sq { display: flex; width: 320px; }
+.jt-lp.sq img { width: 84px; height: 84px; aspect-ratio: 1; flex: none; }
+.jt-lp.full img { aspect-ratio: auto; max-height: 260px; object-fit: contain; }
+.jt-lpt { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 9px; min-width: 0; }
+.jt-lpt small { font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #bf94ff; }
+.jt-lpt b { font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.jt-lpt span { font-size: 12px; color: var(--color-text-alt-2, #adadb8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qvol { width: 110px !important; flex: none; margin: 0 6px 0 2px; }
+
+/* ===== 🎵 panel, Twitch-native ===== */
+.jt-qpop { width: 340px !important; padding: 12px !important; border-radius: 6px !important; background: var(--color-background-base, #18181b) !important; border: 1px solid var(--color-border-base, rgba(255,255,255,.1)) !important; box-shadow: 0 4px 16px rgba(0,0,0,.45) !important; color: var(--color-text-base, #efeff1) !important; font: 400 13px/1.35 Inter, Roobert, "Helvetica Neue", Helvetica, Arial, sans-serif !important; gap: 10px !important; }
+.jt-qh { font-weight: 600 !important; font-size: 14px !important; padding-bottom: 2px; }
+.jt-qsech { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--color-text-alt-2, #adadb8); text-transform: uppercase; letter-spacing: .03em; }
+.jt-qsech small { flex: 1; font-weight: 400; text-transform: none; letter-spacing: 0; opacity: .8; }
+.jt-qtog { background: none; color: var(--jt-accent, #F54E00); font-weight: 600; font-size: 12px; text-transform: none; letter-spacing: 0; cursor: pointer; }
+.jt-qtog:hover { text-decoration: underline; }
+.jt-qjam { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; background: var(--color-background-alt, rgba(255,255,255,.04)); }
+.jt-qjam > div { flex: 1; min-width: 0; }
+.jt-qjam b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qjam small { display: block; font-size: 12px; color: var(--color-text-alt-2, #adadb8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qstart { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.jt-qcard { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px; border-radius: 6px; background: var(--color-background-alt, rgba(255,255,255,.04)); border: 1px solid var(--color-border-base, rgba(255,255,255,.1)); text-align: left; cursor: pointer; transition: border-color .1s, background .1s; }
+.jt-qcard:hover { border-color: var(--jt-accent, #F54E00); background: rgba(145,71,255,.08); }
+.jt-qcard b { font-weight: 600; }
+.jt-qcard small { font-size: 11.5px; line-height: 1.3; color: var(--color-text-alt-2, #adadb8); }
+.jt-qcard[data-a="host"] { background: var(--jt-accent, #F54E00); border-color: var(--jt-accent, #F54E00); color: #fff; }
+.jt-qcard[data-a="host"]:hover { background: var(--jt-accent, #F54E00); border-color: var(--jt-accent, #F54E00); }
+.jt-qcard[data-a="host"] small { color: rgba(255,255,255,.8); }
+.jt-qpop input.jt-qcode, .jt-qpop input.jt-qin { height: 34px !important; padding: 0 10px !important; border-radius: 6px !important; background: var(--color-background-input, rgba(255,255,255,.06)) !important; border: 2px solid var(--color-border-input, rgba(255,255,255,.12)) !important; font-family: inherit !important; }
+.jt-qpop input.jt-qcode:focus, .jt-qpop input.jt-qin:focus { border-color: var(--jt-accent, #F54E00) !important; outline: none; }
+.jt-qsec { border-radius: 4px !important; background: var(--color-background-button-secondary-default, rgba(83,83,95,.38)) !important; height: 34px; }
+.jt-qsec:hover { background: var(--color-background-button-secondary-hover, rgba(83,83,95,.55)) !important; }
+.jt-qpls { display: flex; flex-direction: column; max-height: 160px; overflow: auto; margin: -2px -4px 0; }
+.jt-qpl { display: flex; align-items: center; gap: 4px; border-radius: 4px; }
+.jt-qpl:hover { background: var(--color-background-alt, rgba(255,255,255,.05)); }
+.jt-qplb { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 6px 4px; background: none; text-align: left; cursor: pointer; }
+.jt-qplb span:nth-child(2) { flex: 1; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.jt-qplb small { font-size: 11.5px; color: var(--color-text-alt-2, #adadb8); }
+.jt-qpli { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 4px; background: rgba(145,71,255,.18); color: var(--jt-accent, #F54E00); font-size: 9px; flex: none; }
+.jt-qpl .jt-tx { opacity: 0; }
+.jt-qpl:hover .jt-tx { opacity: 1; }
+.jt-qreact { gap: 6px !important; }
+/* reply headers jump to the original message */
+.chat-line__message [class*="reply"], .seventv-reply-part, .seventv-chat-message-reply { cursor: pointer; }
+.chat-line__message [class*="reply"]:hover p, .seventv-reply-part:hover { text-decoration: underline; text-underline-offset: 2px; }
+@keyframes jtFlash { 0%, 40% { background: rgba(145,71,255,.32); } 100% { background: transparent; } }
+.jt-flash { animation: jtFlash 1.8s ease-out; border-radius: 4px; }
+.jt-jumpnote { position: fixed; z-index: 9800; padding: 5px 9px; border-radius: 4px; background: var(--color-background-tooltip, #fff); color: var(--color-text-tooltip, #0e0e10); font: 600 12px Inter, Roobert, sans-serif; pointer-events: none; }
+
+.jt-qall { max-height: 220px; }
+.jt-qpln { display: grid; place-items: center; width: 22px; height: 22px; flex: none; font-size: 11px; color: var(--color-text-alt-2, #adadb8); font-variant-numeric: tabular-nums; }
+.jt-qplb:disabled { cursor: default; }
+.jt-qall .jt-qplb:not(:disabled):hover span:nth-child(2) { color: var(--jt-accent, #F54E00); }
+.jt-qseek { width: 100%; margin: 2px 0; }
+.jt-qresume { border: 1px solid rgba(145,71,255,.35); }
+
+.jt-qppl { position: relative; cursor: default; padding: 2px 6px; border-radius: 4px; }
+.jt-qppl:hover, .jt-qppl:focus { background: var(--color-background-button-text-hover, rgba(83,83,95,.48)); outline: none; }
+.jt-qpeople { display: none; position: absolute; top: calc(100% + 6px); right: 0; z-index: 2; min-width: 160px; max-height: 240px; overflow: auto; padding: 8px; border-radius: 6px; background: var(--color-background-base, #18181b); border: 1px solid var(--color-border-base, rgba(255,255,255,.12)); box-shadow: 0 4px 16px rgba(0,0,0,.45); flex-direction: column; gap: 4px; text-align: left; }
+.jt-qppl:hover .jt-qpeople, .jt-qppl:focus .jt-qpeople { display: flex; }
+.jt-qpeople b { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: var(--color-text-alt-2, #adadb8); margin-bottom: 2px; }
+.jt-qpeople span { font-weight: 600; color: var(--color-text-base, #efeff1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* watch together: video fills the offline stream area */
+.jt-mini.jt-theater { backdrop-filter: none; -webkit-backdrop-filter: none; }
+.jt-mini.jt-theater .jt-cover { overflow: visible; }
+.jt-mini.jt-theater .jt-frame { position: fixed; z-index: 9400; background: #000; border-radius: 0; pointer-events: none; }
+.jt-mini.jt-theater .jt-frame iframe { width: 100%; height: 100%; }
+
+.jt-qtabs { display: flex; gap: 2px; padding: 2px; margin: 2px 0 8px; border-radius: 6px; background: rgba(255,255,255,.06); }
+.jt-qtab { flex: 1; height: 26px; border-radius: 4px; font-size: 12px; font-weight: 600; color: var(--color-text-alt-2, #adadb8); background: none; cursor: pointer; }
+.jt-qtab.is-on { background: rgba(255,255,255,.12); color: var(--color-text-base, #efeff1); }
+.jt-qvhint { margin-bottom: 6px; }
+.jt-mini.jt-theater.jt-corner .jt-frame { border-radius: 8px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+
+/* on-screen controls over the watch-together video */
+.jt-tctl { position: fixed; z-index: 9501; font: 600 13px/1 Inter, "Roobert", system-ui, sans-serif; color: #fff; }
+.jt-tc-hit { position: absolute; inset: 0; }
+.jt-tctl.is-host .jt-tc-hit { cursor: pointer; }
+.jt-tc-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 14px 6px; background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.35) 55%, transparent); opacity: 0; transition: opacity .25s; }
+.jt-tctl.is-on .jt-tc-bar, .jt-tctl.is-paused .jt-tc-bar, .jt-tc-bar:hover { opacity: 1; }
+.jt-tc-prog { height: 16px; display: flex; align-items: center; margin: 0 2px 2px; }
+.jt-tctl.is-host .jt-tc-prog { cursor: pointer; }
+.jt-tc-buf { --p: 0%; position: relative; flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.25); transition: height .12s; }
+.jt-tc-prog:hover .jt-tc-buf { height: 5px; }
+.jt-tc-buf i { position: absolute; left: 0; top: 0; bottom: 0; width: var(--p); border-radius: inherit; background: var(--jt-accent, #F54E00); }
+.jt-tc-buf b { position: absolute; top: 50%; left: var(--p); width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--jt-accent, #F54E00); transform: scale(0); transition: transform .12s; }
+.jt-tctl.is-host .jt-tc-prog:hover .jt-tc-buf b { transform: scale(1); }
+.jt-tc-row { display: flex; align-items: center; gap: 2px; height: 40px; }
+.jt-tc-b { display: grid; place-items: center; width: 40px; height: 40px; border: 0; padding: 0; background: none; color: #fff; cursor: pointer; border-radius: 50%; opacity: .92; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.jt-tc-b:hover { opacity: 1; background: rgba(255,255,255,.1); }
+.jt-tc-b svg { display: block; }
+.jt-tctl:not(.is-host) [data-a="prev"], .jt-tctl:not(.is-host) [data-a="next"], .jt-tctl:not(.is-host) [data-a="play"] { display: none; }
+.jt-tc-vol { --p: 25%; -webkit-appearance: none; appearance: none; width: 0; height: 4px; margin: 0; border-radius: 4px; background: linear-gradient(to right, #fff var(--p), rgba(255,255,255,.3) var(--p)); cursor: pointer; opacity: 0; transition: width .2s, opacity .2s, margin .2s; }
+.jt-tc-mute:hover + .jt-tc-vol, .jt-tc-vol:hover, .jt-tc-vol:active, .jt-tc-vol:focus { width: 72px; opacity: 1; margin: 0 8px 0 2px; }
+.jt-tc-vol::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 0; }
+.jt-tc-time { margin-left: 10px; font-size: 12.5px; font-variant-numeric: tabular-nums; color: rgba(255,255,255,.92); text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.jt-tc-title { max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; color: rgba(255,255,255,.8); margin-right: 4px; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+.jt-tc-qwrap { position: relative; }
+.jt-tc-qmenu { display: none; position: absolute; right: 0; bottom: 46px; min-width: 150px; padding: 6px; border-radius: 10px; background: rgba(24,24,27,.94); box-shadow: 0 8px 24px rgba(0,0,0,.5); }
+.jt-tctl.q-open .jt-tc-qmenu { display: block; }
+.jt-tc-qmenu b { display: block; padding: 6px 10px 8px; font-size: 12px; color: rgba(255,255,255,.6); font-weight: 600; }
+.jt-tc-qmenu button { display: block; width: 100%; padding: 8px 10px; border: 0; border-radius: 6px; background: none; color: #fff; font: 500 13px/1 inherit; text-align: left; cursor: pointer; }
+.jt-tc-qmenu button:hover { background: rgba(255,255,255,.1); }
+.jt-tc-qmenu button.is-on { color: var(--jt-accent, #F54E00); font-weight: 700; }
+.jt-tc-qmenu button.is-on::after { content: ' ✓'; }
+.jt-tctl.q-open .jt-tc-bar { opacity: 1; }
+
+/* top bar: 🎵 and 📺 are one tidy pair, vertically centred with Twitch's own buttons */
+.jt-qbtn.jt-nav:not(.is-float) { width: 36px; height: 30px; margin: 0 4px 0 0; padding: 0; border-radius: 9999px; display: inline-grid; place-items: center; align-self: center; vertical-align: middle; }
+.jt-qbtn.jt-nav + .jt-wbtn { margin-right: 10px; }
+.jt-qbtn.jt-nav svg { display: block; }
+
+/* ===== 🎵 panel: clean pass (neutral greys, no theme tint) ===== */
+.jt-qpop { width: 340px !important; padding: 14px !important; gap: 12px !important; border-radius: 10px !important; background: #18181b !important; border: 1px solid rgba(255,255,255,.08) !important; box-shadow: 0 12px 32px rgba(0,0,0,.5) !important; color: #efeff1 !important; }
+.jt-qpop .jt-qh { font-size: 14px; font-weight: 700; }
+.jt-qpop .jt-qh code { font-family: "DM Mono", ui-monospace, monospace; font-weight: 600; color: var(--jt-accent, #F54E00); letter-spacing: .02em; }
+.jt-qtabs { margin: 0 !important; padding: 3px !important; border-radius: 8px !important; background: #0e0e10 !important; border: 1px solid rgba(255,255,255,.06); }
+.jt-qtab { height: 28px !important; border-radius: 6px !important; color: #adadb8 !important; font-size: 12.5px !important; transition: background .12s, color .12s; }
+.jt-qtab:hover { color: #efeff1 !important; }
+.jt-qtab.is-on { background: #2f2f35 !important; color: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+.jt-qpop .jt-qnote { color: #adadb8; font-size: 12.5px; line-height: 1.45; }
+.jt-qpop .jt-qsech { margin-top: 2px; }
+.jt-qpop .jt-qsech span { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #848494; }
+.jt-qsec { height: 32px !important; padding: 0 12px !important; border-radius: 6px !important; background: #2f2f35 !important; color: #efeff1 !important; font-size: 12.5px !important; font-weight: 600 !important; transition: background .12s; }
+.jt-qsec:hover { background: #3a3a42 !important; }
+.jt-qpop [data-a="go"] { background: var(--jt-accent, #F54E00) !important; color: #fff !important; }
+.jt-qpop [data-a="go"]:hover { background: var(--jt-accent, #F54E00) !important; }
+.jt-qopts { display: flex !important; flex-direction: column !important; gap: 0 !important; padding: 2px 0 !important; border-radius: 8px; background: #1f1f23; border: 1px solid rgba(255,255,255,.06); }
+.jt-qsw { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; cursor: pointer; font-size: 12.5px; color: #dedee3; }
+.jt-qsw + .jt-qsw { border-top: 1px solid rgba(255,255,255,.05); }
+.jt-qsw input { position: absolute; opacity: 0; pointer-events: none; }
+.jt-qsw i { position: relative; flex: none; width: 30px; height: 17px; border-radius: 999px; background: #3a3a42; transition: background .15s; }
+.jt-qsw i::after { content: ''; position: absolute; left: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.jt-qsw input:checked + i { background: var(--jt-accent, #F54E00); }
+.jt-qsw input:checked + i::after { transform: translateX(13px); }
+.jt-qsw input:focus-visible + i { outline: 2px solid var(--jt-accent, #F54E00); outline-offset: 2px; }
+.jt-qfoot { display: grid !important; grid-template-columns: 1fr 1fr; gap: 6px !important; }
+.jt-qfoot .jt-qsec { width: 100%; height: 32px !important; }
+.jt-qend { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.06); }
+.jt-qend .jt-qmut { color: #848494; font-size: 12px; }
+.jt-qpop .jt-qdanger { background: transparent !important; color: #ff6b6b !important; border: 1px solid rgba(255,107,107,.35) !important; }
+.jt-qpop .jt-qdanger:hover { background: rgba(255,107,107,.12) !important; }
+.jt-qpop .jt-qreact { gap: 8px; }
+.jt-qopts .jt-qsw { width: 100% !important; justify-content: space-between !important; text-align: left !important; margin: 0 !important; } .jt-qsw > span { flex: 1; text-align: left; }
+
+/* ===== Juiced Up look for our own UI (matches the dashboard's dark mode) ===== */
+.jt-qpop { background: #141412 !important; border-color: rgba(255,250,240,.10) !important; color: #EDECE6 !important; border-radius: 12px !important; box-shadow: 0 16px 40px rgba(0,0,0,.55) !important; }
+.jt-qpop .jt-qnote, .jt-qend .jt-qmut, .jt-qpop small { color: #9A978D !important; }
+.jt-qpop .jt-qsech span { color: #77746B !important; }
+.jt-qpop .jt-qh code { color: var(--jt-accent, #F54E00) !important; }
+.jt-qopts { background: #1F1F1B !important; border-color: rgba(255,250,240,.08) !important; border-radius: 10px !important; }
+.jt-qsw + .jt-qsw { border-top-color: rgba(255,250,240,.06) !important; }
+.jt-qsw { color: #EDECE6 !important; }
+.jt-qsw i { background: #33322D !important; }
+.jt-qsw input:checked + i { background: var(--jt-accent, #F54E00) !important; }
+.jt-qsec { background: #1F1F1B !important; border: 1px solid rgba(255,250,240,.10) !important; color: #EDECE6 !important; border-radius: 8px !important; }
+.jt-qsec:hover { background: #26261F !important; border-color: rgba(255,250,240,.18) !important; }
+.jt-qpop .jt-qprimary, .jt-qpop [data-a="go"] { background: var(--jt-accent, #F54E00) !important; border-color: transparent !important; color: var(--jt-on-accent, #fff) !important; }
+.jt-qpop .jt-qprimary:hover, .jt-qpop [data-a="go"]:hover { filter: brightness(1.1); }
+.jt-qpop input.jt-qcode, .jt-qpop input.jt-qin { background: #1F1F1B !important; border: 1px solid rgba(255,250,240,.12) !important; border-radius: 8px !important; color: #EDECE6 !important; }
+.jt-qpop input.jt-qcode:focus, .jt-qpop input.jt-qin:focus { border-color: var(--jt-accent, #F54E00) !important; }
+.jt-qpop .jt-qdanger { color: #ff7a6b !important; border-color: rgba(255,122,107,.35) !important; background: transparent !important; }
+.jt-qpop .jt-range, .jt-qpop .jt-qseek, .jt-qpop .jt-qvol { accent-color: var(--jt-accent, #F54E00); }
+.jt-qpop .jt-qtog { color: var(--jt-accent, #F54E00) !important; }
+.jt-qres .jt-qadd { display: flex; gap: 4px; flex: none; }
+.jt-qres .jt-qadd button { height: 26px; padding: 0 9px; border-radius: 6px; border: 1px solid rgba(255,250,240,.12); background: #1F1F1B; color: #EDECE6; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.jt-qres .jt-qadd button:hover { border-color: var(--jt-accent, #F54E00); color: var(--jt-accent, #F54E00); }
+.jt-qres .jt-qadd button.is-done { background: var(--jt-accent, #F54E00); color: var(--jt-on-accent, #fff); border-color: transparent; }
+.jt-qres > span { display: none !important; }
+.jt-qrow { display: flex; gap: 6px; }
+.jt-qrow .jt-qin { flex: 1; min-width: 0; }
+.jt-qbadge { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; height: 24px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--jt-accent, #F54E00) 16%, transparent); color: var(--jt-accent, #F54E00); font-size: 11.5px; font-weight: 700; }
+.jt-qv { display: inline-block; margin-right: 6px; padding: 1px 5px; border-radius: 4px; font-size: 10px; font-weight: 800; background: color-mix(in srgb, var(--jt-accent, #F54E00) 18%, transparent); color: var(--jt-accent, #F54E00); vertical-align: 1px; }
+/* mini player + video controls */
+.jt-mini { background: rgba(20,20,18,.96) !important; border-color: rgba(255,250,240,.10) !important; color: #EDECE6 !important; }
+.jt-mini .jt-prog i, .jt-mini .jt-range { accent-color: var(--jt-accent, #F54E00); }
+.jt-mini .jt-prog i { background: var(--jt-accent, #F54E00) !important; }
+.jt-tc-buf i, .jt-tc-buf b { background: var(--jt-accent, #F54E00) !important; }
+.jt-tc-qmenu { background: rgba(20,20,18,.96) !important; border: 1px solid rgba(255,250,240,.10); }
+.jt-tc-qmenu button.is-on { color: var(--jt-accent, #F54E00) !important; }
+.jt-tbtn { background: var(--jt-accent, #F54E00) !important; color: var(--jt-on-accent, #fff) !important; }
+
+/* two panels: music (🎵) and watch (📺) */
+.jt-qmode { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; border-radius: 6px; font-size: 12px; vertical-align: -5px; background: color-mix(in srgb, var(--jt-accent, #F54E00) 18%, transparent); color: var(--jt-accent, #F54E00); }
+.jt-qpop--video { border-top: 2px solid var(--jt-accent, #F54E00) !important; }
+.jt-qpop--video .jt-qmode { background: var(--jt-accent, #F54E00); color: var(--jt-on-accent, #fff); }
+.jt-qstart1 { grid-template-columns: 1fr !important; }
+/* switches: rounded-square track + rounded-square knob (same as the dashboard) */
+.jt-qsw i { width: 38px !important; height: 22px !important; border-radius: 7px !important; }
+.jt-qsw i::after { top: 3px !important; left: 3px !important; width: 16px !important; height: 16px !important; border-radius: 5px !important; background: #fff !important; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.jt-qsw input:checked + i::after { transform: translateX(16px) !important; }
+
+/* animated scene themes: canvas behind chat, plus a soft scrim so messages stay readable */
+html.btc-scene .stream-chat, html.btc-scene .chat-shell { isolation: isolate; }
+.btc-scene-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+html.btc-scene .stream-chat::before, html.btc-scene .chat-shell::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.10), rgba(0,0,0,.32)); }
+html.btc-scene.btc-light .stream-chat::before, html.btc-scene.btc-light .chat-shell::before { background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.35)); }
+
+/* scenes: softer, so chat stays the focus */
+.btc-scene-cv { opacity: .42; }
+.btc-scene-cv[data-scene="dither"] { opacity: .2; }
+.btc-scene-cv[data-scene="watcher"] { opacity: .3; }
+.btc-scene-cv[data-scene="lofi"] { opacity: .22 !important; }
+html.btc-light .btc-scene-cv { opacity: .55; }
+html.btc-scene .stream-chat::before, html.btc-scene .chat-shell::before { background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.45)) !important; }
+
+/* ===== "All of Twitch" + a scene theme: the scene becomes the whole site ===== */
+.btc-scene-page { position: fixed !important; inset: 0; width: 100vw !important; height: 100vh !important; z-index: -2; opacity: .6; }
+html.btc-scope-whole.btc-scene .stream-chat::before, html.btc-scope-whole.btc-scene .chat-shell::before { display: none; }
+html.btc-scope-whole.btc-scene body { isolation: isolate; }
+html.btc-scope-whole.btc-scene body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,.15), rgba(0,0,0,.55)); }
+html.btc-scope-whole.btc-scene.btc-light body::before { background: radial-gradient(120% 90% at 50% 40%, rgba(255,255,255,.1), rgba(255,255,255,.4)); }
+/* glass top bar and side nav */
+html.btc-scope-whole.btc-scene .top-nav__menu, html.btc-scope-whole.btc-scene nav.top-nav { background: color-mix(in srgb, var(--btc-bg) 62%, transparent) !important; backdrop-filter: blur(12px) saturate(1.2); border-bottom: 1px solid var(--btc-border) !important; box-shadow: none !important; }
+html.btc-scope-whole.btc-scene .side-nav, html.btc-scope-whole.btc-scene .side-nav__scrollable_content, html.btc-scope-whole.btc-scene [data-a-target="side-nav-bar"] { background: color-mix(in srgb, var(--btc-bg) 55%, transparent) !important; }
+html.btc-scope-whole.btc-scene .channel-root__right-column, html.btc-scope-whole.btc-scene .right-column { background: color-mix(in srgb, var(--btc-bg) 50%, transparent) !important; border-left: 1px solid var(--btc-border) !important; }
+/* the stream floats like a window in the scene, with a soft glow in the theme's colour */
+html.btc-scope-whole.btc-scene .video-player__container, html.btc-scope-whole.btc-scene .persistent-player { border-radius: 14px !important; overflow: hidden; box-shadow: 0 0 0 1px var(--btc-border), 0 18px 60px rgba(0,0,0,.55), 0 0 80px color-mix(in srgb, var(--btc-accent) 22%, transparent) !important; }
+html.btc-scope-whole.btc-scene .channel-root__player { padding: 10px 12px 0; background: transparent !important; }
+html.btc-scope-whole.btc-scene .channel-root__info, html.btc-scope-whole.btc-scene .channel-info-content { background: transparent !important; }
+/* cards across Browse / home lift and glow on hover */
+html.btc-scope-whole.btc-scene article, html.btc-scope-whole.btc-scene .tw-tower > div { transition: transform .18s ease; }
+html.btc-scope-whole.btc-scene article:hover { transform: translateY(-3px); }
+html.btc-scope-whole.btc-scene article img { border-radius: 10px; }
+html.btc-scope-whole.btc-scene [data-a-target="preview-card-image-link"] { border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+html.btc-scope-whole.btc-scene [data-a-target="preview-card-image-link"]:hover { box-shadow: 0 10px 34px rgba(0,0,0,.45), 0 0 0 2px var(--btc-accent); }
+/* buttons and links pick up the theme */
+html.btc-scope-whole.btc-scene [data-a-target="follow-button"], html.btc-scope-whole.btc-scene [data-a-target="subscribe-button"] { border-radius: 999px !important; }
+html.btc-scope-whole.btc-scene ::selection { background: color-mix(in srgb, var(--btc-accent) 45%, transparent); }
+html.btc-scope-whole.btc-scene ::-webkit-scrollbar { width: 10px; }
+html.btc-scope-whole.btc-scene ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--btc-accent) 35%, transparent); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+
+/* light scene themes: calmer picture, and Twitch's own dark bits get light surfaces so dark text stays readable */
+html.btc-light .btc-scene-cv { opacity: .35; }
+html.btc-light .btc-scene-page { opacity: .5; }
+html.btc-scope-whole.btc-scene.btc-light .top-nav__menu, html.btc-scope-whole.btc-scene.btc-light nav.top-nav,
+html.btc-scope-whole.btc-scene.btc-light .side-nav, html.btc-scope-whole.btc-scene.btc-light .side-nav__scrollable_content,
+html.btc-scope-whole.btc-scene.btc-light .channel-root__right-column { background: color-mix(in srgb, var(--btc-bg) 82%, transparent) !important; color: var(--btc-text) !important; }
+html.btc-scope-whole.btc-light .side-nav p, html.btc-scope-whole.btc-light .side-nav h2, html.btc-scope-whole.btc-light .side-nav h3, html.btc-scope-whole.btc-light .side-nav span { color: var(--btc-text) !important; }
+html.btc-scope-whole.btc-light .side-nav [data-a-target="side-nav-game-title"] p, html.btc-scope-whole.btc-light .side-nav .side-nav-card__metadata p { color: var(--btc-muted) !important; }
+html.btc-scope-whole.btc-light .top-nav__menu svg, html.btc-scope-whole.btc-light .top-nav__menu a { color: var(--btc-text) !important; fill: currentColor; }
+html.btc-scope-whole.btc-light .channel-info-content, html.btc-scope-whole.btc-light .channel-info-content p, html.btc-scope-whole.btc-light .channel-info-content h1, html.btc-scope-whole.btc-light .channel-info-content a { color: var(--btc-text); }
+/* channel pages paint the creator's colour behind home/about — keep the theme instead */
+html.btc-scope-whole.btc-on .channel-root, html.btc-scope-whole.btc-on .channel-root__main--with-chat, html.btc-scope-whole.btc-on .channel-root__scroll-area--theatre, html.btc-scope-whole.btc-on .channel-root__info, html.btc-scope-whole.btc-on .channel-info-content, html.btc-scope-whole.btc-on .channel-panels, html.btc-scope-whole.btc-on .home { background-color: transparent !important; }
+/* light themes on All of Twitch: Twitch's dark page shells still showed through — give them a light surface */
+html.btc-scope-whole.btc-light.btc-on #root, html.btc-scope-whole.btc-light.btc-on .twilight-main, html.btc-scope-whole.btc-light.btc-on main, html.btc-scope-whole.btc-light.btc-on .channel-root, html.btc-scope-whole.btc-light.btc-on .channel-root__info, html.btc-scope-whole.btc-light.btc-on .channel-info-content, html.btc-scope-whole.btc-light.btc-on .root-scrollable, html.btc-scope-whole.btc-light.btc-on .home { background-color: color-mix(in srgb, var(--btc-bg) 78%, transparent) !important; color: var(--btc-text) !important; }
+/* chat input: one dark box on every theme (no inner boxes) */
+html.btc-on .chat-input__textarea { background: #1f1f23 !important; border: 1px solid rgba(255,255,255,.18) !important; border-radius: 8px !important; box-shadow: none !important; }
+html.btc-on .chat-input__textarea:focus-within { border-color: var(--btc-accent, #9146ff) !important; }
+html.btc-on .chat-input__textarea *:not(button):not(svg):not(path):not(img) { background: transparent !important; border-color: transparent !important; box-shadow: none !important; outline: none !important; }
+html.btc-on .chat-input__textarea, html.btc-on .chat-input__textarea [data-a-target="chat-input"], html.btc-on .chat-input__textarea [data-a-target="chat-input"] * { color: #efeff1 !important; }
+html.btc-on .chat-wysiwyg-input__placeholder { color: #efeff1 !important; opacity: .55; }
+
+/* ===== scene page decorations (decor.js) ===== */
+.jd-root { position: fixed; inset: 0; pointer-events: none; z-index: 4500; overflow: hidden; }
+.jd-root * { pointer-events: none; }
+/* lofi lanterns: home page, hanging under the top bar, swinging */
+.jd-lanterns { position: absolute; top: 50px; left: 240px; right: 20px; height: 60px; }
+.jd-lan { position: absolute; top: 0; transform-origin: top center; animation: jd-swing var(--t) ease-in-out var(--d) infinite alternate; }
+.jd-lan::before { content: ''; display: block; width: 1.5px; height: var(--len); margin: 0 auto; background: rgba(60,40,30,.8); }
+.jd-lan svg { display: block; margin: 0 auto; filter: drop-shadow(0 0 6px rgba(255,170,90,.6)); }
+@keyframes jd-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes jd-glow { 0%,100% { filter: drop-shadow(0 0 6px rgba(255,170,90,.6)); } 50% { filter: drop-shadow(0 0 24px rgba(255,190,110,.95)) brightness(1.08); } }
+/* stargazer fireflies */
+.jd-fireflies i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff3a8; box-shadow: 0 0 8px 2px #ffe066; animation: jd-fly var(--t) ease-in-out var(--d) infinite; opacity: 0; }
+@keyframes jd-fly { 0% { opacity: 0; transform: translate(0,0); } 20% { opacity: 1; } 50% { transform: translate(30px,-40px); } 80% { opacity: .8; } 100% { opacity: 0; transform: translate(-10px,-80px); } }
+/* watcher: living eyes */
+.jd-vignette { position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 50%, transparent 55%, rgba(20,3,4,.6)); }
+.jd-eyepair { position: absolute; display: flex; gap: 6px; transform: translate(-50%,-50%) scale(var(--s)); opacity: 0; transition: opacity .6s ease; filter: drop-shadow(0 0 10px rgba(255,80,40,.55)); }
+.jd-eyepair svg { transform: scaleY(0); transform-origin: center; transition: transform .45s cubic-bezier(.3,1.6,.5,1); }
+.jd-eyepair.open { opacity: .9; }
+.jd-eyepair.open svg { transform: scaleY(1); }
+.jd-eyepair.open.wide svg { transform: scale(1.12, 1.25); }
+.jd-eyepair.open.blink svg { transform: scaleY(.06); transition-duration: .08s; }
+.jd-pupil { transition: transform .12s linear; }
+@media (prefers-reduced-motion: reduce) { .jd-root * { animation: none !important; } }
+/* lofi: wire of hanging pixel lamps across the channel row (decor.js positions it) */
+.jd-wire { position: fixed; height: 90px; pointer-events: none; z-index: 1000; }
+.jd-line { position: absolute; left: 0; top: 0; overflow: visible; }
+.jd-pl { position: absolute; transform: translateX(-50%); transform-origin: top center; animation: jd-pend 4s ease-in-out var(--d) infinite alternate; }
+.jd-pl svg { display: block; image-rendering: pixelated; filter: drop-shadow(0 0 6px rgba(255,200,130,.55)); }
+.jd-pl .jd-cone { position: absolute; left: 50%; top: 25px; width: 70px; height: var(--cone); transform: translateX(-50%); background: linear-gradient(rgba(255,220,160,.45), rgba(255,200,130,0)); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);  }
+.jd-pl:not(.jd-main) .jd-cone { width: 40px; opacity: .6; }
+@keyframes jd-pend { from { transform: translateX(-50%) rotate(-4deg); } to { transform: translateX(-50%) rotate(4deg); } }
+html[data-btc-decor="lofi"] .channel-info-content .tw-avatar { box-shadow: 0 -4px 20px rgba(255,190,120,.5); border-radius: 50%; }
+@keyframes jd-lampflick { 0%,100% { opacity: 1; } 61% { opacity: 1; } 62% { opacity: .35; } 63% { opacity: 1; } 64% { opacity: .5; } 66% { opacity: 1; } }
+/* themed Subscribe / primary buttons */
+html.btc-on button[data-a-target="subscribe-button"], html.btc-on button[data-a-target="subscribed-button"], html.btc-on [data-a-target="subscribe-button"] + button, html.btc-on .channel-info-content [class*="ScCoreButtonPrimary"] { background: var(--btc-accent) !important; color: var(--btc-accent-text) !important; }
+html.btc-on button[data-a-target="subscribe-button"] *, html.btc-on .channel-info-content [class*="ScCoreButtonPrimary"] * { color: var(--btc-accent-text) !important; fill: currentColor !important; }
+html.btc-on button[data-a-target="subscribe-button"]:hover, html.btc-on .channel-info-content [class*="ScCoreButtonPrimary"]:hover { filter: brightness(1.1); }
+/* theatre mode: Twitch puts a translucent panel behind the input — drop it so only our one box shows */
+html.btc-on .chat-input, html.btc-on .chat-input > div, html.btc-on .chat-input__input-container, html.btc-on .chat-input-tray__clip, html.btc-on [class*="chat-input-tray"]:not(.chat-input-tray__open) { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html.btc-on .chat-input-tray__open { background: var(--btc-bg2, #1f1f23) !important; border-radius: 8px !important; }
+.jd-navwire .jd-pl svg { width: 24px; height: 21px; }
+.jd-navwire .jd-pl .jd-cone { top: 19px; width: 54px; opacity: .7; }
+.jd-orn { position: absolute; transform: translateX(-50%); transform-origin: top center; animation: jd-pend 3.6s ease-in-out var(--d) infinite alternate; }
+.jd-orn::before { content: ''; display: block; width: 1px; height: var(--len); margin: 0 auto; background: rgba(230,200,120,.6); }
+.jd-orn svg { display: block; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+.jd-nav-lofi .jd-pl .jd-cone { width: 90px; opacity: .85; }
+/* christmas sidebar: glowing mini bulbs */
+.jd-nav-xmas .jd-line { height: 10px; }
+.jd-xb { position: absolute; width: 6px; height: 9px; margin-top: 1px; border-radius: 45% 45% 50% 50% / 40% 40% 60% 60%; background: var(--c); box-shadow: 0 0 6px 2px var(--c), 0 0 14px 4px color-mix(in srgb, var(--c) 45%, transparent); animation: jd-xbtw 2.4s ease-in-out var(--d) infinite; }
+.jd-xb::before { content: ''; position: absolute; left: 1px; top: -3px; width: 4px; height: 3px; border-radius: 1px; background: #2c3a2c; }
+@keyframes jd-xbtw { 0%,100% { opacity: 1; filter: brightness(1.15); } 50% { opacity: .55; filter: brightness(.8); } }
+.jd-navstars { position: fixed; pointer-events: none; z-index: 999; image-rendering: pixelated; mix-blend-mode: screen; opacity: .28; }
+/* performance mode: no decorations or looping animations */
+html.btc-perf .jd-root, html.btc-perf .jd-wire, html.btc-perf .jd-navstars { display: none !important; }
+html.btc-perf .btc-garland { animation: none !important; }
+/* corner note action button */
+.jt-note .jt-tact { flex: none; padding: 5px 10px !important; border-radius: 4px; background: var(--jt-accent, #F54E00) !important; color: var(--jt-on-accent, #fff) !important; font-weight: 600 !important; font-size: 12px !important; cursor: pointer; }
+.jt-note .jt-tact:hover { filter: brightness(1.1); }
+
+/* ===== more chat options ===== */
+html.btc-zebra .chat-scrollable-area__message-container > div:nth-child(even) .chat-line__message,
+html.btc-zebra .seventv-message:nth-child(even) { background: rgba(127,127,127,.07) !important; }
+html.btc-compact .chat-line__message, html.btc-compact .seventv-message { padding-top: 1px !important; padding-bottom: 1px !important; }
+html.btc-compact .chat-line__message-container, html.btc-compact .chat-line__no-background { padding-top: 0 !important; padding-bottom: 0 !important; }
+html.btc-tamecaps [data-btc-caps] .text-fragment, html.btc-tamecaps [data-btc-caps] [data-a-target="chat-line-message-body"], html.btc-tamecaps [data-btc-caps] .seventv-chat-message-body > span:not(.seventv-chat-emote) { text-transform: lowercase; }
+html.btc-markmine [data-btc-mine] { box-shadow: inset 2px 0 0 var(--btc-accent, var(--jt-accent, #9146ff)) !important; background: color-mix(in srgb, var(--btc-accent, #9146ff) 6%, transparent) !important; }
+html.btc-hide-replyline [data-btc-replyline] { display: none !important; }
+[data-btc-long] { position: relative; }
+[data-btc-long]:not([data-btc-open]) { max-height: 6.6em; overflow: hidden !important; padding-bottom: 0 !important; }
+.btc-more { position: absolute; right: 8px; bottom: 3px; z-index: 2; padding: 0 8px; border: 0; border-radius: 10px; background: var(--btc-bg3, #2f2f35); color: var(--btc-text, #efeff1); font: 600 11px/18px Inter, sans-serif; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+[data-btc-open] .btc-more { position: static; display: inline-block; margin-left: 6px; }
+.btc-more:hover { filter: brightness(1.2); }
+[data-btc-copied] { outline: 1px solid var(--btc-accent, #9146ff); outline-offset: -1px; }
+[data-btc-copied]::after { content: 'Copied'; position: absolute; right: 8px; top: 4px; padding: 1px 6px; border-radius: 4px; background: var(--btc-accent, #9146ff); color: var(--btc-accent-text, #fff); font: 600 10px/16px Inter, sans-serif; }
+[data-btc-copied] { position: relative; }
+
+/* ===== more clutter options ===== */
+html.btc-hide-welcome [data-btc-welcome] { display: none !important; }
+html.btc-hide-adfree [data-btc-adfree] { display: none !important; }
+html.btc-hide-getbits [data-a-target="top-nav-get-bits-button"], html.btc-hide-getbits [data-a-target="top-nav-get-bits-button"] + * { display: none !important; }
+html.btc-hide-leaderboard .channel-leaderboard, html.btc-hide-leaderboard [data-test-selector="channel-leaderboard-container"], html.btc-hide-leaderboard [class*="channel-leaderboard"] { display: none !important; }
+html.btc-hide-alsowatch [data-btc-alsowatch] { display: none !important; }
+html.btc-hide-badges .chat-badge:not(.jt-badge):not([class*="juicer"]), html.btc-hide-badges .seventv-chat-badge { display: none !important; }
+/* "Start a room" card: readable text on the accent colour */
+.jt-qcard[data-a="host"], .jt-qcard[data-a="host"] b { color: var(--jt-on-accent, #fff) !important; }
+.jt-qcard[data-a="host"] small { color: var(--jt-on-accent, #fff) !important; opacity: .85; }
+.jt-qcard:not([data-a="host"]) b { color: #EDECE6 !important; }
+.jt-qcard:not([data-a="host"]) small { color: #9A978D !important; }
+/* blurred-stream backdrop on All of Twitch: home / directory / browse pages paint their own solid page colour
+   over it — make those page shells see-through so the blurred video shows everywhere, not only on channel pages */
+html.btc-backdrop.btc-scope-whole:not(.btc-scene) #root, html.btc-backdrop.btc-scope-whole:not(.btc-scene) .twilight-main,
+html.btc-backdrop.btc-scope-whole:not(.btc-scene) main, html.btc-backdrop.btc-scope-whole:not(.btc-scene) .root-scrollable,
+html.btc-backdrop.btc-scope-whole:not(.btc-scene) .root-scrollable__wrapper, html.btc-backdrop.btc-scope-whole:not(.btc-scene) [data-a-target="root-scroller"] { background: transparent !important; }
+html.btc-backdrop.btc-scope-whole:not(.btc-scene) .front-page-carousel, html.btc-backdrop.btc-scope-whole:not(.btc-scene) .tw-tower > * { background: transparent !important; }

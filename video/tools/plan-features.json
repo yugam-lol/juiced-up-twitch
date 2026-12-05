@@ -1,0 +1,280 @@
+{
+ "out": "../captures/features",
+ "channel": "typicalgamer",
+ "ext": true,
+ "twitchDark": true,
+ "scale": 2,
+ "settings": {
+  "themeId": "twitch",
+  "scope": "chat",
+  "perf": "off",
+  "chat": {
+   "tameCaps": true,
+   "collapseLong": true
+  },
+  "highlights": {
+   "keywords": [
+    "juiced up"
+   ],
+   "users": []
+  }
+ },
+ "steps": [
+  {
+   "say": [
+    {
+     "u": "kaiyo",
+     "c": "#ff4f8b",
+     "t": "gg that round was crazy"
+    },
+    {
+     "u": "mintleaf",
+     "c": "#00c27a",
+     "t": "how is he so good"
+    },
+    {
+     "u": "pixelpat",
+     "c": "#4f8bff",
+     "t": "juiced up chat looks clean today"
+    },
+    {
+     "u": "noodle",
+     "c": "#ff9a1f",
+     "t": "KEKW"
+    }
+   ],
+   "gap": 200,
+   "wait": 1200
+  },
+  {
+   "shot": "f-base",
+   "clip": [
+    1580,
+    50,
+    340,
+    1030
+   ]
+  },
+  {
+   "say": [
+    {
+     "u": "lumi",
+     "c": "#ff5fae",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "wait": 500
+  },
+  {
+   "shot": "f-merge-1",
+   "clip": [
+    1580,
+    50,
+    340,
+    1030
+   ]
+  },
+  {
+   "say": [
+    {
+     "u": "bored_guy",
+     "c": "#21c7c7",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "viewer_44",
+     "c": "#ff5a4f",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "wait": 500
+  },
+  {
+   "shot": "f-merge-3",
+   "clip": [
+    1580,
+    50,
+    340,
+    1030
+   ]
+  },
+  {
+   "say": [
+    {
+     "u": "user4410",
+     "c": "#7cd85a",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "anon5512",
+     "c": "#ffb84d",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "sk8rdude",
+     "c": "#64d8ff",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "wait": 500
+  },
+  {
+   "shot": "f-merge-6",
+   "clip": [
+    1580,
+    50,
+    340,
+    1030
+   ]
+  },
+  {
+   "say": [
+    {
+     "u": "quietfox",
+     "c": "#e0a0ff",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "neonmoth",
+     "c": "#ff4f8b",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "bytebun",
+     "c": "#00c27a",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "echo_lane",
+     "c": "#4f8bff",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "tinyhaze",
+     "c": "#ff9a1f",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "say": [
+    {
+     "u": "kaiyo",
+     "c": "#a970ff",
+     "t": "W"
+    }
+   ],
+   "gap": 60
+  },
+  {
+   "wait": 500
+  },
+  {
+   "shot": "f-merge-12",
+   "clip": [
+    1580,
+    50,
+    340,
+    1030
+   ]
+  },
+  {
+   "say": [
+    {
+     "u": "lumi",
+     "c": "#ff5fae",
+     "t": "WHY IS EVERYONE SCREAMING IN CHAT RIGHT NOW"
+    },
+    {
+     "u": "bored_guy",
+     "c": "#21c7c7",
+     "t": "juiced up just made my chat readable again"
+    },
+    {
+     "u": "viewer_44",
+     "c": "#ff5a4f",
+     "t": "ok so basically what happened was i was watching the stream and then my friend sent me this extension and now i cant go back to normal twitch chat because everything looks so much better and the themes are actually insane and it merges all the spam so my chat isnt a mess anymore which is honestly the best part"
+    }
+   ],
+   "gap": 250,
+   "wait": 1500
+  },
+  {
+   "shot": "f-chat",
+   "clip": [
+    1580,
+    50,
+    340,
+    1030
+   ]
+  },
+  {
+   "say": [
+    {
+     "u": "user4410",
+     "c": "#7cd85a",
+     "t": "this song https://www.youtube.com/watch?v=jfKfPfyJRdk"
+    }
+   ],
+   "wait": 1500
+  },
+  {
+   "hover": "[...document.querySelectorAll('[data-jt-demo] a.link-fragment')].pop()",
+   "wait": 3500
+  },
+  {
+   "shot": "f-link",
+   "clip": [
+    1180,
+    50,
+    740,
+    1030
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f7f7f8; font-family: "Manrope", sans-serif; }
+    #ec-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
+    #ec-logo { position: absolute; left: 810px; top: 170px; width: 300px; height: 348px; }
+    #ec-name { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 120px; font-weight: 800; letter-spacing: -0.045em; color: #0e0e10; line-height: 1; white-space: nowrap; }
+    #ec-name span { display: inline-block; margin: 0 .1em; }
+    #ec-store { position: absolute; left: 0; right: 0; top: 730px; text-align: center; }
+    #ec-pill { display: inline-flex; align-items: center; gap: 18px; padding: 18px 34px; border-radius: 99px; background: #0e0e10; color: #fff; font-size: 36px; font-weight: 600; }
+    #ec-pill b { color: #ffffff; font-weight: 700; }
+    #ec-pill svg { width: 40px; height: 40px; }
+    #ec-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="ec-cam">
+      <div id="ec-logo">
+        <svg width="300" height="348" viewBox="40 0 440 510">
+          <defs><clipPath id="ec-clip"><path d="M70 155 L105 108 L450 108 L450 348 L366 430 L262 430 L186 492 L186 430 L70 430 Z" /></clipPath></defs>
+          <path d="M352 112 L372 46 L436 28" stroke="#ff5d8f" stroke-width="24" fill="none" stroke-linejoin="round" />
+          <path d="M70 155 L105 108 L450 108 L450 348 L366 430 L262 430 L186 492 L186 430 L70 430 Z" fill="#8f4bff" />
+          <g clip-path="url(#ec-clip)">
+            <g id="ec-juice">
+              <g id="ec-wave">
+                <path d="M-460 296 Q-405.0 286 -350.0 296 Q-295.0 306 -240 296 Q-185.0 286 -130.0 296 Q-75.0 306 -20 296 Q35.0 286 90.0 296 Q145.0 306 200 296 Q255.0 286 310.0 296 Q365.0 306 420 296 Q475.0 286 530.0 296 Q585.0 306 640 296 Q695.0 286 750.0 296 Q805.0 306 860 296 L720 560 L-460 560 Z" fill="#ff8d1f" />
+                <path d="M-460 296 Q-405.0 286 -350.0 296 Q-295.0 306 -240 296 Q-185.0 286 -130.0 296 Q-75.0 306 -20 296 Q35.0 286 90.0 296 Q145.0 306 200 296 Q255.0 286 310.0 296 Q365.0 306 420 296 Q475.0 286 530.0 296 Q585.0 306 640 296 Q695.0 286 750.0 296 Q805.0 306 860 296 " stroke="#ffd36b" stroke-width="9" fill="none" />
+              </g>
+              <rect x="40" y="402" width="440" height="120" fill="#f07a12" />
+              <rect x="40" y="400" width="440" height="4" fill="#d9650a" />
+              <circle class="ec-bub" cx="150" cy="470" r="8" fill="#ffd36b" />
+              <circle class="ec-bub" cx="380" cy="450" r="7" fill="#ffd36b" />
+              <circle class="ec-bub" cx="300" cy="500" r="6" fill="#ffd36b" />
+              <circle class="ec-bub" cx="240" cy="430" r="5" fill="#ffd36b" />
+            </g>
+            <path d="M118 120 L436 120 L436 146 L100 146 Z" fill="#a97bff" />
+          </g>
+          <path d="M70 155 L105 108 L450 108 L450 348 L366 430 L262 430 L186 492 L186 430 L70 430 Z" fill="none" stroke="#2a1a4a" stroke-width="10" stroke-linejoin="round" />
+          <rect x="210" y="170" width="36" height="82" rx="13" fill="#e9e9ec" />
+          <rect x="298" y="170" width="36" height="82" rx="13" fill="#e9e9ec" />
+        </svg>
+      </div>
+      <div id="ec-name"><span id="ec-w1">Juiced</span><span id="ec-w2">Up</span><span id="ec-w3">Twitch</span></div>
+      <div id="ec-store"><div id="ec-pill"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffffff" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Free on <b>GitHub</b></div></div>
+    </div>
+    <div id="ec-flash"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const D = 4.6;
+      // whip in, logo drops in with a squash and the juice sloshes
+      tl.fromTo("#ec-cam", { x: 340, opacity: 0, filter: "blur(12px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out" }, 0);
+      tl.fromTo("#ec-logo", { y: -260, scaleX: 0.9, scaleY: 1.12, transformOrigin: "50% 96%" },
+        { y: 0, scaleX: 1, scaleY: 1, duration: 0.42, ease: "power3.in" }, 0.05);
+      tl.to("#ec-logo", { scaleX: 1.12, scaleY: 0.86, duration: 0.08, ease: "power2.out" }, 0.47);
+      tl.to("#ec-logo", { scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.45)" }, 0.55);
+      ["#ec-w1", "#ec-w2", "#ec-w3"].forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.62 + i * 0.18);
+      });
+      tl.fromTo("#ec-pill", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 1.3);
+      tl.fromTo("#ec-cam", { scale: 1 }, { scale: 1.035, duration: D - 0.45, ease: "none", immediateRender: false }, 0.45);
+
+      // living juice
+      tl.fromTo("#ec-wave", { x: 0 }, { x: 220 * 10, duration: D, ease: "none",
+        modifiers: { x: (v) => (parseFloat(v) % 220) + "px" } }, 0);
+      tl.fromTo("#ec-wave", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      [[0.47, 14], [2.6, 5]].forEach(([t, a]) => {
+        tl.to("#ec-wave", { y: -a, duration: 0.18, ease: "sine.out" }, t);
+        tl.to("#ec-wave", { y: a * 0.5, duration: 0.3, ease: "sine.inOut" }, t + 0.18);
+        tl.to("#ec-wave", { y: 0, duration: 0.5, ease: "sine.inOut" }, t + 0.48);
+      });
+      tl.to("#ec-logo", { y: -10, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.5);
+      document.querySelectorAll("#root .ec-bub").forEach((b, i) => {
+        const rise = +b.getAttribute("cy") - 312, period = 1.7 + i * 0.4;
+        tl.fromTo(b, { y: 0 }, { y: -rise * (D / period), duration: D, ease: "none",
+          modifiers: { y: (v) => -((-parseFloat(v)) % rise) + "px" } }, 0);
+      });
+      window.__timelines["endcard"] = tl;
+    })();
+  </script>
+</template>

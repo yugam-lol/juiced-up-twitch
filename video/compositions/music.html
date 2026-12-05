@@ -1,0 +1,106 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f7f7f8; font-family: "Manrope", sans-serif; }
+    #mu-stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 45%; }
+    #mu-screen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 26px; overflow: hidden; background: #0e0e10;
+      box-shadow: 0 50px 120px rgba(14,14,16,.24), 0 0 0 2px rgba(14,14,16,.08); }
+    #mu-screen video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #mu-cur { position: absolute; left: 0; top: 0; width: 32px; height: 39px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); z-index: 9; }
+    .mu-title { position: absolute; left: 96px; top: 34px; color: #0e0e10; font-weight: 800; font-size: 44px; letter-spacing: -0.035em; line-height: 1; opacity: 0; white-space: nowrap; }
+    .mu-tsub { position: absolute; left: 98px; top: 88px; color: #6b6b76; font-family: "DM Mono", monospace; font-weight: 400; font-size: 21px; letter-spacing: -0.01em; opacity: 0; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="music" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <svg width="0" height="0" style="position:absolute">
+      <filter id="mu-fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="mu-mb" in="SourceGraphic" stdDeviation="0 0" result="m" />
+        <feOffset id="mu-or" in="m" dx="0" result="o1" /><feColorMatrix in="o1" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+        <feOffset id="mu-ob" in="m" dx="0" result="o2" /><feColorMatrix in="o2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+        <feBlend in="r" in2="g" mode="screen" result="rg" /><feBlend in="rg" in2="b" mode="screen" />
+      </filter>
+    </svg>
+    <div id="mu-stage"><div id="mu-screen">
+      <video id="mu-v" class="clip" src="assets/rec/music.mp4" data-start="0" data-duration="10.5" data-media-start="1.112" muted playsinline></video>
+
+      <div id="mu-cur"><svg viewBox="0 0 32 39" width="32" height="39"><path d="M3 2 L3 31 L10.2 24.4 L15 35.6 L20.4 33.2 L15.7 22.4 L25.6 22.4 Z" fill="#0e0e10" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+    </div></div>
+    <div class="mu-title" id="mu-t1">Listen together</div>
+    <div class="mu-tsub" id="mu-t2">One room. Everyone in chat hears the same second.</div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const P = "#mu";
+      // ---- camera: always centred. zoom z around the screen centre, screen centre sits at (960, fy)
+      const cam = { z: 0.8, fy: 590, cx: 960, cy: 540, rx: 0, ry: 0 };   // screen point (cx, cy) sits at frame point (960, fy)
+      const place = () => gsap.set(P + "-screen", { transformOrigin: cam.cx + "px " + cam.cy + "px", x: 960 - cam.cx, y: cam.fy - cam.cy, scale: cam.z, rotationX: cam.rx, rotationY: cam.ry });
+      const camTo = (t, d, v, ease) => tl.to(cam, { ...v, duration: d, ease: ease || "sine.inOut", onUpdate: place }, t);
+      const camSet = (v) => tl.fromTo(cam, { ...v }, { ...v, duration: 0.001, onUpdate: place, immediateRender: true }, 0);
+      // ---- cursor (screen coordinates), smooth glides, soft press
+      const cur = { x: -200, y: 900, s: 1 };
+      const cplace = () => gsap.set(P + "-cur", { x: cur.x - 3, y: cur.y - 2, scale: cur.s * Math.pow(1 / cam.z, 0.5), transformOrigin: "3px 2px" });
+      tl.fromTo(cur, { x: -200, y: 900, s: 1 }, { x: -200, y: 900, s: 1, duration: 0.001, onUpdate: cplace, immediateRender: true }, 0);
+      tl.fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: 10.5, ease: "none", onUpdate: cplace }, 0);
+      const curTo = (t, d, x, y, ease) => tl.to(cur, { x, y, duration: d, ease: ease || "power2.inOut", onUpdate: cplace }, t);
+      const click = (t) => {
+        tl.to(cur, { s: 0.86, duration: 0.08, ease: "power1.in", onUpdate: cplace }, t - 0.08);
+        tl.to(cur, { s: 1, duration: 0.22, ease: "power2.out", onUpdate: cplace }, t);
+      };
+      // ---- transitions: short slide + horizontal motion blur + chromatic split, through the white world
+      const FX = "url(#mu-fx)";
+      const fxOn = (t) => tl.set(P + "-stage", { filter: FX }, t);
+      const fxOff = (t) => tl.set(P + "-stage", { filter: "none" }, t);
+      tl.set(P + "-stage", { filter: "none" }, 0);
+      const transIn = () => {
+        fxOn(0);
+        tl.fromTo(P + "-stage", { x: 340, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-mb", { attr: { stdDeviation: "38 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.45, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-or", { attr: { dx: 16 } }, { attr: { dx: 0 }, duration: 0.5, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-ob", { attr: { dx: -16 } }, { attr: { dx: 0 }, duration: 0.5, ease: "expo.out" }, 0);
+        fxOff(0.52);
+      };
+      const transOut = (t) => {
+        fxOn(t);
+        tl.to(P + "-stage", { x: -340, opacity: 0, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-mb", { attr: { stdDeviation: "38 0" }, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-or", { attr: { dx: 16 }, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-ob", { attr: { dx: -16 }, duration: 0.4, ease: "power3.in" }, t);
+      };
+      const title = (sel, t, out) => {
+        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, t);
+        tl.set(sel, { opacity: 0 }, 0);
+        if (out) tl.to(sel, { opacity: 0, x: -24, duration: 0.3, ease: "power2.in" }, out);
+      };
+      camSet({ z: 0.8, fy: 598, cx: 960, cy: 540, rx: 6, ry: -10 });
+      transIn();
+      title('#mu-t1', 0.2, 0.822);
+      title('#mu-t2', 0.3, 0.822);
+      camTo(0.822, 0.75, { z: 1.75, cx: 1371, cy: 299, fy: 540, rx: 7, ry: -12 }, 'power2.inOut');
+      camTo(4.446, 0.6, { cy: 771, rx: -5, ry: -8 }, 'power2.inOut');
+      camTo(7.855, 0.65, { cy: 299, rx: 7, ry: -10 }, 'power2.inOut');
+      camTo(9.2, 0.75, { z: 0.88, cx: 960, cy: 540, fy: 560, rx: 3, ry: -5 }, 'power2.inOut');
+      curTo(0.001, 0.01, 1190.4, 545.0);
+      curTo(0.772, 0.52, 1610.4, 25.0);
+      click(1.372);
+      curTo(2.259, 0.52, 1519.4, 135.2);
+      click(2.859);
+      curTo(3.746, 0.52, 1360.8, 593.1);
+      click(4.346);
+      curTo(4.490, 0.52, 1882.8, 1056.0);
+      click(5.090);
+      curTo(5.490, 0.8, 1742.8, 966.0, 'sine.inOut');
+      curTo(8.055, 0.65, 1384.2, 194.09375);
+      tl.to(cur, { s: 0.86, duration: 0.08, onUpdate: cplace }, 8.745);
+      curTo(8.805, 0.7, 1439.2, 194.09375, 'power2.inOut');
+      tl.to(cur, { s: 1, duration: 0.22, ease: 'power2.out', onUpdate: cplace }, 9.525);
+      curTo(9.655, 0.7, 1379.2, 454.09375, 'sine.inOut');
+      transOut(10.08);
+      window.__timelines["music"] = tl;
+    })();
+  </script>
+</template>

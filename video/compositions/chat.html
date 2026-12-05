@@ -1,0 +1,119 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f7f7f8; font-family: "Manrope", sans-serif; }
+    #ch-stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 45%; }
+    #ch-screen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 26px; overflow: hidden; background: #0e0e10;
+      box-shadow: 0 50px 120px rgba(14,14,16,.24), 0 0 0 2px rgba(14,14,16,.08); }
+    #ch-screen video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #ch-cur { position: absolute; left: 0; top: 0; width: 32px; height: 39px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); z-index: 9; }
+    .ch-title { position: absolute; left: 96px; top: 34px; color: #0e0e10; font-weight: 800; font-size: 44px; letter-spacing: -0.035em; line-height: 1; opacity: 0; white-space: nowrap; }
+    .ch-tsub { position: absolute; left: 98px; top: 88px; color: #6b6b76; font-family: "DM Mono", monospace; font-weight: 400; font-size: 21px; letter-spacing: -0.01em; opacity: 0; white-space: nowrap; }
+
+    #ch-screen > video { filter: blur(2.6px); }
+    #ch-sharp { position: absolute; inset: 0; clip-path: path('M290 314 Q290 300 304 300 L1236 300 Q1250 300 1250 314 L1250 926 Q1250 940 1236 940 L304 940 Q290 940 290 926 Z M1580 50 L1920 50 L1920 1080 L1580 1080 Z'); }
+
+  </style>
+  <div id="root" data-composition-id="chat" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <svg width="0" height="0" style="position:absolute">
+      <filter id="ch-fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="ch-mb" in="SourceGraphic" stdDeviation="0 0" result="m" />
+        <feOffset id="ch-or" in="m" dx="0" result="o1" /><feColorMatrix in="o1" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+        <feOffset id="ch-ob" in="m" dx="0" result="o2" /><feColorMatrix in="o2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+        <feBlend in="r" in2="g" mode="screen" result="rg" /><feBlend in="rg" in2="b" mode="screen" />
+      </filter>
+    </svg>
+    <div id="ch-stage"><div id="ch-screen">
+      <video id="ch-v0" class="clip" src="assets/rec/hop.mp4" data-start="0.003" data-duration="0.744" data-media-start="3.977" muted playsinline></video>
+      <video id="ch-v1" class="clip" src="assets/rec/hop.mp4" data-start="0.747" data-duration="0.743" data-media-start="8.470" muted playsinline></video>
+      <video id="ch-v2" class="clip" src="assets/rec/hop.mp4" data-start="1.490" data-duration="0.744" data-media-start="12.973" muted playsinline></video>
+      <video id="ch-v3" class="clip" src="assets/rec/hop.mp4" data-start="2.234" data-duration="0.744" data-media-start="17.475" muted playsinline></video>
+      <video id="ch-v4" class="clip" src="assets/rec/hop.mp4" data-start="2.977" data-duration="0.744" data-media-start="21.981" muted playsinline></video>
+      <video id="ch-v5" class="clip" src="assets/rec/hop.mp4" data-start="3.721" data-duration="0.744" data-media-start="26.473" muted playsinline></video>
+      <video id="ch-v6" class="clip" src="assets/rec/hop.mp4" data-start="4.464" data-duration="1.487" data-media-start="30.968" muted playsinline></video>
+      <video id="ch-v7" class="clip" src="assets/rec/hop.mp4" data-start="5.951" data-duration="1.599" data-media-start="35.484" muted playsinline></video>
+      <div id="ch-sharp">
+        <video id="ch-s0" class="clip" src="assets/rec/hop.mp4" data-start="0.003" data-duration="0.744" data-media-start="3.977" muted playsinline></video>
+        <video id="ch-s1" class="clip" src="assets/rec/hop.mp4" data-start="0.747" data-duration="0.743" data-media-start="8.470" muted playsinline></video>
+        <video id="ch-s2" class="clip" src="assets/rec/hop.mp4" data-start="1.490" data-duration="0.744" data-media-start="12.973" muted playsinline></video>
+        <video id="ch-s3" class="clip" src="assets/rec/hop.mp4" data-start="2.234" data-duration="0.744" data-media-start="17.475" muted playsinline></video>
+        <video id="ch-s4" class="clip" src="assets/rec/hop.mp4" data-start="2.977" data-duration="0.744" data-media-start="21.981" muted playsinline></video>
+        <video id="ch-s5" class="clip" src="assets/rec/hop.mp4" data-start="3.721" data-duration="0.744" data-media-start="26.473" muted playsinline></video>
+        <video id="ch-s6" class="clip" src="assets/rec/hop.mp4" data-start="4.464" data-duration="1.487" data-media-start="30.968" muted playsinline></video>
+        <video id="ch-s7" class="clip" src="assets/rec/hop.mp4" data-start="5.951" data-duration="1.599" data-media-start="35.484" muted playsinline></video>
+      </div>
+      <div id="ch-cur"><svg viewBox="0 0 32 39" width="32" height="39"><path d="M3 2 L3 31 L10.2 24.4 L15 35.6 L20.4 33.2 L15.7 22.4 L25.6 22.4 Z" fill="#0e0e10" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+    </div></div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const P = "#ch";
+      // ---- camera: always centred. zoom z around the screen centre, screen centre sits at (960, fy)
+      const cam = { z: 0.8, fy: 590, cx: 960, cy: 540, rx: 0, ry: 0 };   // screen point (cx, cy) sits at frame point (960, fy)
+      const place = () => gsap.set(P + "-screen", { transformOrigin: cam.cx + "px " + cam.cy + "px", x: 960 - cam.cx, y: cam.fy - cam.cy, scale: cam.z, rotationX: cam.rx, rotationY: cam.ry });
+      const camTo = (t, d, v, ease) => tl.to(cam, { ...v, duration: d, ease: ease || "sine.inOut", onUpdate: place }, t);
+      const camSet = (v) => tl.fromTo(cam, { ...v }, { ...v, duration: 0.001, onUpdate: place, immediateRender: true }, 0);
+      // ---- cursor (screen coordinates), smooth glides, soft press
+      const cur = { x: -200, y: 900, s: 1 };
+      const cplace = () => gsap.set(P + "-cur", { x: cur.x - 3, y: cur.y - 2, scale: cur.s * Math.pow(1 / cam.z, 0.5), transformOrigin: "3px 2px" });
+      tl.fromTo(cur, { x: -200, y: 900, s: 1 }, { x: -200, y: 900, s: 1, duration: 0.001, onUpdate: cplace, immediateRender: true }, 0);
+      tl.fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: 7.55, ease: "none", onUpdate: cplace }, 0);
+      const curTo = (t, d, x, y, ease) => tl.to(cur, { x, y, duration: d, ease: ease || "power2.inOut", onUpdate: cplace }, t);
+      const click = (t) => {
+        tl.to(cur, { s: 0.86, duration: 0.08, ease: "power1.in", onUpdate: cplace }, t - 0.08);
+        tl.to(cur, { s: 1, duration: 0.22, ease: "power2.out", onUpdate: cplace }, t);
+      };
+      // ---- transitions: short slide + horizontal motion blur + chromatic split, through the white world
+      const FX = "url(#ch-fx)";
+      const fxOn = (t) => tl.set(P + "-stage", { filter: FX }, t);
+      const fxOff = (t) => tl.set(P + "-stage", { filter: "none" }, t);
+      tl.set(P + "-stage", { filter: "none" }, 0);
+      const transIn = () => {
+        fxOn(0);
+        tl.fromTo(P + "-stage", { x: 340, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-mb", { attr: { stdDeviation: "38 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.45, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-or", { attr: { dx: 16 } }, { attr: { dx: 0 }, duration: 0.5, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-ob", { attr: { dx: -16 } }, { attr: { dx: 0 }, duration: 0.5, ease: "expo.out" }, 0);
+        fxOff(0.52);
+      };
+      const transOut = (t) => {
+        fxOn(t);
+        tl.to(P + "-stage", { x: -340, opacity: 0, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-mb", { attr: { stdDeviation: "38 0" }, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-or", { attr: { dx: 16 }, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-ob", { attr: { dx: -16 }, duration: 0.4, ease: "power3.in" }, t);
+      };
+      const title = (sel, t, out) => {
+        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, t);
+        tl.set(sel, { opacity: 0 }, 0);
+        if (out) tl.to(sel, { opacity: 0, x: -24, duration: 0.3, ease: "power2.in" }, out);
+      };
+      camSet({ z: 0.84, fy: 560, rx: 6, ry: 11 });
+      transIn();
+      camTo(0.2, 6.95, { z: 0.94, rx: 2, ry: 3 }, 'sine.inOut');
+      curTo(0.001, 0.01, 599.9, 866.0);
+      curTo(0.05, 0.5, 359.9, 606.0, 'power2.out');
+      curTo(0.247, 0.45, 359.9, 646.0);
+      click(0.747);
+      curTo(0.990, 0.45, 359.9, 686.0);
+      click(1.490);
+      curTo(1.734, 0.45, 359.9, 497.5);
+      click(2.234);
+      curTo(2.477, 0.45, 359.9, 806.0);
+      click(2.977);
+      curTo(3.221, 0.45, 359.9, 537.5);
+      click(3.721);
+      curTo(3.964, 0.45, 359.9, 914.5);
+      click(4.464);
+      curTo(5.451, 0.45, 359.9, 874.5);
+      click(5.951);
+      transOut(7.15);
+      window.__timelines["chat"] = tl;
+    })();
+  </script>
+</template>

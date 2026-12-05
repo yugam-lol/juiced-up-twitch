@@ -1,0 +1,106 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "DM Mono"; src: url("assets/fonts/dm-mono-500.woff2") format("woff2"); font-weight: 500; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f7f7f8; font-family: "Manrope", sans-serif; }
+    #da-stage { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 50% 45%; }
+    #da-screen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border-radius: 26px; overflow: hidden; background: #0e0e10;
+      box-shadow: 0 50px 120px rgba(14,14,16,.24), 0 0 0 2px rgba(14,14,16,.08); }
+    #da-screen video { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+    #da-cur { position: absolute; left: 0; top: 0; width: 32px; height: 39px; filter: drop-shadow(0 6px 10px rgba(0,0,0,.35)); z-index: 9; }
+    .da-title { position: absolute; left: 96px; top: 34px; color: #0e0e10; font-weight: 800; font-size: 44px; letter-spacing: -0.035em; line-height: 1; opacity: 0; white-space: nowrap; }
+    .da-tsub { position: absolute; left: 98px; top: 88px; color: #6b6b76; font-family: "DM Mono", monospace; font-weight: 400; font-size: 21px; letter-spacing: -0.01em; opacity: 0; white-space: nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="dash" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <svg width="0" height="0" style="position:absolute">
+      <filter id="da-fx" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur id="da-mb" in="SourceGraphic" stdDeviation="0 0" result="m" />
+        <feOffset id="da-or" in="m" dx="0" result="o1" /><feColorMatrix in="o1" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g" />
+        <feOffset id="da-ob" in="m" dx="0" result="o2" /><feColorMatrix in="o2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b" />
+        <feBlend in="r" in2="g" mode="screen" result="rg" /><feBlend in="rg" in2="b" mode="screen" />
+      </filter>
+    </svg>
+    <div id="da-stage"><div id="da-screen">
+      <video id="da-v" class="clip" src="assets/rec/dash.mp4" data-start="0" data-duration="5.9" data-media-start="0.564" muted playsinline></video>
+
+      <div id="da-cur"><svg viewBox="0 0 32 39" width="32" height="39"><path d="M3 2 L3 31 L10.2 24.4 L15 35.6 L20.4 33.2 L15.7 22.4 L25.6 22.4 Z" fill="#0e0e10" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/></svg></div>
+    </div></div>
+    <div class="da-title" id="da-t1">Everything in one dashboard</div>
+
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const P = "#da";
+      // ---- camera: always centred. zoom z around the screen centre, screen centre sits at (960, fy)
+      const cam = { z: 0.8, fy: 590, cx: 960, cy: 540, rx: 0, ry: 0 };   // screen point (cx, cy) sits at frame point (960, fy)
+      const place = () => gsap.set(P + "-screen", { transformOrigin: cam.cx + "px " + cam.cy + "px", x: 960 - cam.cx, y: cam.fy - cam.cy, scale: cam.z, rotationX: cam.rx, rotationY: cam.ry });
+      const camTo = (t, d, v, ease) => tl.to(cam, { ...v, duration: d, ease: ease || "sine.inOut", onUpdate: place }, t);
+      const camSet = (v) => tl.fromTo(cam, { ...v }, { ...v, duration: 0.001, onUpdate: place, immediateRender: true }, 0);
+      // ---- cursor (screen coordinates), smooth glides, soft press
+      const cur = { x: -200, y: 900, s: 1 };
+      const cplace = () => gsap.set(P + "-cur", { x: cur.x - 3, y: cur.y - 2, scale: cur.s * Math.pow(1 / cam.z, 0.5), transformOrigin: "3px 2px" });
+      tl.fromTo(cur, { x: -200, y: 900, s: 1 }, { x: -200, y: 900, s: 1, duration: 0.001, onUpdate: cplace, immediateRender: true }, 0);
+      tl.fromTo({ k: 0 }, { k: 0 }, { k: 1, duration: 5.9, ease: "none", onUpdate: cplace }, 0);
+      const curTo = (t, d, x, y, ease) => tl.to(cur, { x, y, duration: d, ease: ease || "power2.inOut", onUpdate: cplace }, t);
+      const click = (t) => {
+        tl.to(cur, { s: 0.86, duration: 0.08, ease: "power1.in", onUpdate: cplace }, t - 0.08);
+        tl.to(cur, { s: 1, duration: 0.22, ease: "power2.out", onUpdate: cplace }, t);
+      };
+      // ---- transitions: short slide + horizontal motion blur + chromatic split, through the white world
+      const FX = "url(#da-fx)";
+      const fxOn = (t) => tl.set(P + "-stage", { filter: FX }, t);
+      const fxOff = (t) => tl.set(P + "-stage", { filter: "none" }, t);
+      tl.set(P + "-stage", { filter: "none" }, 0);
+      const transIn = () => {
+        fxOn(0);
+        tl.fromTo(P + "-stage", { x: 340, opacity: 0 }, { x: 0, opacity: 1, duration: 0.55, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-mb", { attr: { stdDeviation: "38 0" } }, { attr: { stdDeviation: "0 0" }, duration: 0.45, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-or", { attr: { dx: 16 } }, { attr: { dx: 0 }, duration: 0.5, ease: "expo.out" }, 0);
+        tl.fromTo(P + "-ob", { attr: { dx: -16 } }, { attr: { dx: 0 }, duration: 0.5, ease: "expo.out" }, 0);
+        fxOff(0.52);
+      };
+      const transOut = (t) => {
+        fxOn(t);
+        tl.to(P + "-stage", { x: -340, opacity: 0, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-mb", { attr: { stdDeviation: "38 0" }, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-or", { attr: { dx: 16 }, duration: 0.4, ease: "power3.in" }, t);
+        tl.to(P + "-ob", { attr: { dx: -16 }, duration: 0.4, ease: "power3.in" }, t);
+      };
+      const title = (sel, t, out) => {
+        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, t);
+        tl.set(sel, { opacity: 0 }, 0);
+        if (out) tl.to(sel, { opacity: 0, x: -24, duration: 0.3, ease: "power2.in" }, out);
+      };
+      camSet({ z: 0.8, fy: 590, cx: 960, cy: 540, rx: 6, ry: 10 });
+      transIn();
+      title('#da-t1', 4.453, 5.25);
+      camTo(0.249, 0.6, { z: 1.6, cx: 730, cy: 426, fy: 540, rx: 7, ry: 12 }, 'power2.inOut');
+      camTo(0.983, 0.6, { z: 1.6, cx: 1320, cy: 540, fy: 540, rx: 5, ry: 7 }, 'power2.inOut');
+      camTo(1.732, 0.6, { z: 1.6, cx: 730, cy: 694, fy: 540, rx: 3, ry: 2 }, 'power2.inOut');
+      camTo(2.478, 0.6, { z: 1.6, cx: 730, cy: 734, fy: 540, rx: 1, ry: -3 }, 'power2.inOut');
+      camTo(3.224, 0.6, { z: 1.6, cx: 730, cy: 626, fy: 540, rx: -1, ry: -8 }, 'power2.inOut');
+      camTo(3.903, 0.7, { z: 0.88, cx: 960, cy: 540, fy: 560, rx: 3, ry: -4 }, 'power2.inOut');
+      curTo(0.001, 0.01, 819.9, 786.0);
+      curTo(0.399, 0.48, 399.9, 426.0);
+      click(0.949);
+      curTo(1.133, 0.48, 1447.0, 540.5);
+      click(1.683);
+      curTo(1.882, 0.48, 399.9, 694.5);
+      click(2.432);
+      curTo(2.628, 0.48, 399.9, 734.5);
+      click(3.178);
+      curTo(3.375, 0.48, 399.9, 626.0);
+      click(3.925);
+      curTo(4.103, 0.48, 1447.0, 505.2);
+      click(4.653);
+      curTo(4.851, 0.48, 1447.0, 576.5);
+      click(5.401);
+      transOut(5.48);
+      window.__timelines["dash"] = tl;
+    })();
+  </script>
+</template>

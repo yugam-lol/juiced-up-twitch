@@ -1,0 +1,345 @@
+{
+ "pre": [
+  {
+   "eval": "(()=>{document.querySelector('[data-a-target=\"channel-home-tab-Chat\"]').click();return 1})()",
+   "wait": 4000
+  },
+  {
+   "eval": "(()=>{let n=0; document.querySelectorAll('.video-player button[aria-label], .channel-root__player button[aria-label]').forEach(b=>{if(/close|dismiss/i.test(b.getAttribute('aria-label'))){b.click();n++}}); return n})()",
+   "wait": 800
+  },
+  {
+   "eval": "(()=>{const go=()=>{const pl=document.querySelector('.video-player')||document.querySelector('.channel-root__player'); if(!pl) return 'noplayer'; const P=pl.getBoundingClientRect(); const h=[...pl.querySelectorAll('*')].find(e=>e.childElementCount===0&&/^Watch Now$/i.test(e.textContent.trim())); if(!h) return 'none'; let x=h; while(x.parentElement&&x.parentElement!==pl){const r=x.parentElement.getBoundingClientRect(); if(r.width>=P.width*0.97&&r.height>=P.height*0.9) break; x=x.parentElement;} x.style.setProperty('display','none','important'); for(let a=x.parentElement;a&&a!==pl;a=a.parentElement){const c=getComputedStyle(a); if(c.backgroundImage==='none'&&c.backgroundColor!=='rgba(0, 0, 0, 0)') a.style.setProperty('background','transparent','important'); if(+c.opacity<1&&c.backgroundImage==='none') a.style.setProperty('opacity','1','important');} pl.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e); if(/rgba\\(0, 0, 0, 0\\.[1-9]/.test(c.backgroundColor)) e.style.setProperty('background','transparent','important')}); return x.className.slice(0,80)}; window.__hideWN=setInterval(go,250); return go()})()",
+   "wait": 1500
+  },
+  {
+   "eval": "(()=>{const h=[...document.querySelectorAll('p,h2,div')].find(e=>e.textContent.trim()==='Most Recent Video'); const b=h&&h.parentElement&&h.parentElement.querySelector('button'); if(b){b.click();return 1} return 0})()",
+   "wait": 800
+  }
+ ],
+ "out": "../captures/rec/dash",
+ "channel": "xqc",
+ "hidePlayer": false,
+ "settings": {
+  "themeId": "twitch",
+  "scope": "whole",
+  "perf": "off",
+  "music": {
+   "name": "kaiyo"
+  },
+  "chat": {
+   "mergeSpam": false
+  }
+ },
+ "settle": 1000,
+ "setup": [
+  {
+   "eval": "(()=>{sessionStorage.setItem('btc-win', JSON.stringify({\"x\": 330, \"y\": 120, \"w\": 1180, \"h\": 820})); BTC.toggleSettings(); return 1})()",
+   "wait": 4500
+  },
+  {
+   "frameEval": "(()=>{localStorage.setItem('btc2', JSON.stringify({\"themeId\": \"twitch\", \"scope\": \"whole\", \"perf\": \"off\", \"music\": {\"name\": \"kaiyo\"}, \"chat\": {\"mergeSpam\": false}})); location.reload(); return 1})()",
+   "wait": 3500
+  },
+  {
+   "eval": "(()=>{const r=document.querySelector('.btc-win iframe').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()",
+   "keep": "iframe"
+  }
+ ],
+ "dur": 8.0,
+ "dpr": 2,
+ "actions": [
+  {
+   "t": 1.5,
+   "keep": "nav-Chat",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Chat\"); const r=b.getBoundingClientRect(); b.click(); return [r.x,r.y,r.width,r.height]})()"
+  },
+  {
+   "t": 2.244,
+   "keep": "flip-roles",
+   "settings": {},
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Mark mods, VIPs & the streamer\"); if(!row) return null; row.scrollIntoView({block:'center'}); const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height]})()"
+  },
+  {
+   "t": 2.987,
+   "keep": "nav-Music",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Music\"); const r=b.getBoundingClientRect(); b.click(); return [r.x,r.y,r.width,r.height]})()"
+  },
+  {
+   "t": 3.731,
+   "keep": "nav-Watch together",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Watch together\"); const r=b.getBoundingClientRect(); b.click(); return [r.x,r.y,r.width,r.height]})()"
+  },
+  {
+   "t": 4.474,
+   "keep": "nav-Clutter",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Clutter\"); const r=b.getBoundingClientRect(); b.click(); return [r.x,r.y,r.width,r.height]})()"
+  },
+  {
+   "t": 5.218,
+   "keep": "flip-recs",
+   "settings": {
+    "chat": {
+     "hideRecs": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Hide recommended channels\"); if(!row) return null; row.scrollIntoView({block:'center'}); const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height]})()"
+  },
+  {
+   "t": 5.961,
+   "keep": "flip-lead",
+   "settings": {
+    "chat": {
+     "hideLeaderboard": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Hide the chat leaderboard\"); if(!row) return null; row.scrollIntoView({block:'center'}); const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height]})()"
+  }
+ ],
+ "chat": {
+  "pool": [
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "that play was insane PogU"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "chat is moving fast today LULW"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "OMEGALUL"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "no shot HUH"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "he is cooking LETHIMCOOK"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "first time here hi peepoHappy"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "ICANT ICANT"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "clip that HYPERS"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "what did i just watch Aware"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "GIGACHAD"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "chat behave Clueless"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "PogU PogU"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "who is winning modCheck"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "LMFAO"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "catJam"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "hi chat peepoClap"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "the new layout is clean EZ"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "vibePls"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "actually goated GIGACHAD"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "run it back HYPERCLAP"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "chat is so readable now Listening"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "EZ Clap"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "ratJAM"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "he is locked in LockIn"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "W stream HYPERS"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "big brain Aware"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "what song is this Jamgie"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "catJam catJam"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "no way HUH"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "peepoHappy peepoHappy"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "chat speed is crazy OMEGALUL"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "PogU"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "insane aim HYPERS"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "okay that was clean peepoClap"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "he really did that ICANT"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "Clap Clap"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "best stream today COOKING"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "hello from germany peepoHappy"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "chat is cozy Chatting"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "gg EZ"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "ratJAM ratJAM"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "actually so good PogU"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "he heard us Aware"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "lets gooo HYPERCLAP"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "vibePls vibePls"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "first Sadge"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "the timing LULW"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "W chat GIGACHAD"
+   }
+  ],
+  "every": 0.45,
+  "prefill": 18
+ }
+}

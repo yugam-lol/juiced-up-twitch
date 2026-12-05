@@ -1,0 +1,299 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; src: url("assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0d0d0f; font-family: "Manrope", sans-serif; }
+    #hk-cam { position: absolute; inset: 0; transform-origin: 50% 60%; }
+    .hk-world { position: absolute; inset: 0; }
+    #hk-grey { background: #18181b; }
+    #hk-color { background: #f7f7f8; clip-path: circle(0px at 800px 650px); }
+    .hk-floor { position: absolute; left: 0; right: 0; top: 820px; height: 2px; }
+    #hk-grey .hk-floor { height: 1px; background: #2c2c31; }
+    #hk-color .hk-floor { height: 1px; background: #dedee3; }
+
+    /* chat panels */
+    .hk-stage { position: absolute; left: 1240px; top: 130px; width: 500px; height: 760px; perspective: 1600px; }
+    .hk-panel { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .hk-head { height: 56px; flex: none; display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 15px; font-weight: 700; letter-spacing: .08em; }
+    .hk-rows { flex: 1; overflow: hidden; position: relative; }
+    .hk-list { position: absolute; left: 0; right: 0; top: 0; }
+    .hk-row { padding: 9px 18px; font-size: 19px; line-height: 1.35; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+    .hk-row b { font-weight: 700; }
+    .hk-input { height: 64px; flex: none; margin: 12px; border-radius: 8px; display: flex; align-items: center; padding: 0 16px; font-size: 17px; }
+
+    #hk-pgrey { background: #1f1f23; border: 1px solid #2c2c31; color: #8b8b93; }
+    #hk-pgrey .hk-head { color: #6d6d75; border-bottom: 1px solid #2c2c31; }
+    #hk-pgrey .hk-row b { color: #a0a0a8; }
+    #hk-pgrey .hk-input { background: #2a2a2f; color: #5d5d64; }
+
+    #hk-pcolor { background: #fff; border: 1px solid #e3e3e8; box-shadow: 0 24px 60px rgba(14,14,16,.12); color: #0e0e10; }
+    #hk-pcolor .hk-head { color: #0e0e10; border-bottom: 1px solid #ececf0; }
+    #hk-pcolor .hk-head img { width: 26px; height: 26px; }
+    #hk-pcolor .hk-row:nth-child(even) { background: #f7f7f8; }
+    #hk-pcolor .hk-input { background: #1f1f23; color: #adadb8; }
+    .hk-badge { width: 20px; height: 20px; flex: none; }
+    .hk-x { background: #ececf0; color: #53535f; font-weight: 800; font-size: 15px; padding: 1px 8px; border-radius: 99px; display: inline-block; }
+    .hk-e { height: 30px; width: auto; flex: none; }
+    #hk-pgrey .hk-e { filter: grayscale(1) brightness(.75); }
+    .hk-spr { height: 30px; overflow: hidden; flex: none; position: relative; }
+    .hk-spr img { position: absolute; left: 0; top: 0; height: 30px; }
+    .hk-mention { background: #f3eaff !important; box-shadow: inset 3px 0 0 #9147ff; }
+
+    /* character + box */
+    #hk-chr { position: absolute; left: 0; top: 0; width: 300px; height: 348px; }
+    #hk-chr svg, #hk-chr img { position: absolute; left: 0; top: 0; }
+    #hk-box { position: absolute; left: 0; top: 0; width: 120px; height: 200px; }
+    #hk-box svg { overflow: visible; }
+    #hk-bang { position: absolute; left: 0; top: 0; font-size: 86px; font-weight: 900; color: #fff; }
+    #hk-shadow { position: absolute; left: 0; top: 0; width: 240px; height: 20px; border-radius: 50%; background: rgba(0,0,0,.35); }
+    #hk-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+    #hk-title { position: absolute; left: 0; top: 0; font-size: 128px; font-weight: 800; letter-spacing: -0.045em;
+      color: #0e0e10; line-height: 1; white-space: nowrap; }
+    #hk-title span { display: inline-block; margin-right: .2em; opacity: 0; }
+    #hk-title span:last-child { margin-right: 0; }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="hk-cam">
+      <!-- grey world -->
+      <div id="hk-grey" class="hk-world">
+        <div class="hk-floor"></div>
+        <div class="hk-stage"><div id="hk-pgrey" class="hk-panel">
+          <div class="hk-head">STREAM CHAT</div>
+          <div class="hk-rows"><div id="hk-lgrey" class="hk-list">
+            <div class="hk-row"><b>user8231:</b> hi</div>
+            <div class="hk-row"><b>viewer_44:</b> first</div>
+            <div class="hk-row"><b>bored_guy:</b> chat is so dead <img class="hk-e" src="assets/7tv/peepoSad.png" alt="peepoSad" /></div>
+            <div class="hk-row"><b>anon5512:</b> zzz</div>
+            <div class="hk-row"><b>lurker:</b> <img class="hk-e" src="assets/7tv/Stare.png" alt="Stare" /></div>
+            <div class="hk-row"><b>user0091:</b> same old chat</div>
+            <div class="hk-row"><b>kaiyo:</b> anyone here?</div>
+            <div class="hk-row"><b>noodle:</b> boring <img class="hk-e" src="assets/7tv/FeelsOkayMan.png" alt="FeelsOkayMan" /></div>
+            <div class="hk-row"><b>viewer_12:</b> hi</div>
+            <div class="hk-row"><b>user4410:</b> ok</div>
+            <div class="hk-row"><b>pixelpat:</b> where is everyone</div>
+            <div class="hk-row"><b>anon0420:</b> <img class="hk-e" src="assets/7tv/peepoSad.png" alt="peepoSad" /></div>
+            <div class="hk-row"><b>lumi:</b> zzz</div>
+            <div class="hk-row"><b>frostbyte:</b> its so grey in here</div>
+            <div class="hk-row"><b>user7781:</b> hi</div>
+            <div class="hk-row"><b>bored_guy:</b> boring</div>
+            <div class="hk-row"><b>viewer_44:</b> <img class="hk-e" src="assets/7tv/Stare.png" alt="Stare" /></div>
+          </div></div>
+          <div class="hk-input">Send a message</div>
+        </div></div>
+      </div>
+
+      <!-- colour world, revealed by the flood -->
+      <div id="hk-color" class="hk-world">
+        <div class="hk-floor"></div>
+        <div class="hk-stage"><div id="hk-pcolor" class="hk-panel">
+          <div class="hk-head"><img src="assets/logo.png" alt="" />STREAM CHAT</div>
+          <div class="hk-rows"><div id="hk-lcolor" class="hk-list">
+            <div class="hk-row"><img class="hk-badge" src="assets/logo.png" alt="" /><b style="color:#d4380d">kaiyo:</b> YO WHAT HAPPENED <img class="hk-e" src="assets/7tv/WAYTOODANK.png" alt="WAYTOODANK" /></div>
+            <div class="hk-row"><b style="color:#00875a">mintleaf:</b> chat got a glow up <img class="hk-e" src="assets/7tv/peepoHappy.png" alt="peepoHappy" /></div>
+            <div class="hk-row"><b style="color:#1f5fd6">pixelpat:</b> <span class="hk-spr" style="width:22px"><img id="hk-s1" src="assets/7tv/PepePls-sheet.png" alt="PepePls" style="width:902px" /></span> <span id="hk-x1" class="hk-x">×4</span></div>
+            <div class="hk-row hk-mention"><b style="color:#b35c00">noodle:</b> @you this is so clean <img class="hk-e" src="assets/7tv/EZ.png" alt="EZ" /></div>
+            <div class="hk-row"><img class="hk-badge" src="assets/logo.png" alt="" /><b style="color:#7b2fe0">frostbyte:</b> the colours omg <img class="hk-e" src="assets/7tv/AYAYA.png" alt="AYAYA" /></div>
+            <div class="hk-row"><b style="color:#c2186b">lumi:</b> W extension <span class="hk-spr" style="width:27px"><img id="hk-s2" src="assets/7tv/Clap-sheet.png" alt="Clap" style="width:54px" /></span></div>
+            <div class="hk-row"><b style="color:#00739e">user0091:</b> no way this is twitch</div>
+            <div class="hk-row"><img class="hk-badge" src="assets/logo.png" alt="" /><b style="color:#946200">bored_guy:</b> not bored anymore <img class="hk-e" src="assets/7tv/FeelsStrongMan.png" alt="FeelsStrongMan" /></div>
+            <div class="hk-row"><b style="color:#2f8a00">viewer_44:</b> <span class="hk-spr" style="width:30px"><img id="hk-s3" src="assets/7tv/PartyParrot-sheet.png" alt="PartyParrot" style="width:300px" /></span> <span id="hk-x2" class="hk-x">×7</span></div>
+            <div class="hk-row"><b style="color:#d4380d">anon5512:</b> how do i get this</div>
+            <div class="hk-row"><b style="color:#6a2fd0">lurker:</b> ok im awake <img class="hk-e" src="assets/7tv/peepoHappy.png" alt="peepoHappy" /></div>
+            <div class="hk-row"><img class="hk-badge" src="assets/logo.png" alt="" /><b style="color:#00875a">noodle:</b> LETS GO <img class="hk-e" src="assets/7tv/WAYTOODANK.png" alt="WAYTOODANK" /></div>
+            <div class="hk-row"><b style="color:#1f5fd6">user4410:</b> <img class="hk-e" src="assets/7tv/EZ.png" alt="EZ" /></div>
+            <div class="hk-row"><b style="color:#c2186b">lumi:</b> vibes <span class="hk-spr" style="width:22px"><img id="hk-s4" src="assets/7tv/PepePls-sheet.png" alt="PepePls" style="width:902px" /></span></div>
+            <div class="hk-row"><b style="color:#b35c00">kaiyo:</b> chat is alive</div>
+            <div class="hk-row"><b style="color:#00739e">pixelpat:</b> <img class="hk-e" src="assets/7tv/AYAYA.png" alt="AYAYA" /></div>
+            <div class="hk-row"><b style="color:#7b2fe0">frostbyte:</b> W</div>
+          </div></div>
+          <div class="hk-input">Send a message</div>
+        </div></div>
+      </div>
+
+      <!-- props -->
+      <div id="hk-shadow"></div>
+      <div id="hk-box">
+        <svg width="120" height="200" viewBox="0 0 120 200">
+          <path d="M80 66 L80 12 L-34 46" stroke="#ff5d8f" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M15 66 L30 48 L90 48 L105 66 Z" fill="#ffb15c" stroke="#2b1b4a" stroke-width="5" stroke-linejoin="round" />
+          <rect x="15" y="64" width="90" height="130" rx="6" fill="#ff8a1e" stroke="#2b1b4a" stroke-width="5" />
+          <rect x="15" y="100" width="90" height="52" fill="#8f4bff" stroke="#2b1b4a" stroke-width="5" />
+          <circle cx="40" cy="176" r="5" fill="#ffd36b" /><circle cx="80" cy="84" r="4" fill="#ffd36b" />
+        </svg>
+      </div>
+
+      <div id="hk-chr">
+        <svg width="300" height="348" viewBox="40 0 440 510">
+          <defs><clipPath id="hk-clip"><path d="M70 155 L105 108 L450 108 L450 348 L366 430 L262 430 L186 492 L186 430 L70 430 Z" /></clipPath></defs>
+          <path id="hk-straw" d="M352 112 L372 46 L436 28" stroke="#ff5d8f" stroke-width="24" fill="none" stroke-linejoin="round" />
+          <path id="hk-body" d="M70 155 L105 108 L450 108 L450 348 L366 430 L262 430 L186 492 L186 430 L70 430 Z" fill="#4a4a52" />
+          <g clip-path="url(#hk-clip)">
+            <g id="hk-juice">
+              <g id="hk-wave">
+                <path d="M-460 296 Q-405.0 286 -350.0 296 Q-295.0 306 -240 296 Q-185.0 286 -130.0 296 Q-75.0 306 -20 296 Q35.0 286 90.0 296 Q145.0 306 200 296 Q255.0 286 310.0 296 Q365.0 306 420 296 Q475.0 286 530.0 296 Q585.0 306 640 296 Q695.0 286 750.0 296 Q805.0 306 860 296 L720 560 L-460 560 Z" fill="#ff8d1f" />
+                <path d="M-460 296 Q-405.0 286 -350.0 296 Q-295.0 306 -240 296 Q-185.0 286 -130.0 296 Q-75.0 306 -20 296 Q35.0 286 90.0 296 Q145.0 306 200 296 Q255.0 286 310.0 296 Q365.0 306 420 296 Q475.0 286 530.0 296 Q585.0 306 640 296 Q695.0 286 750.0 296 Q805.0 306 860 296 " stroke="#ffd36b" stroke-width="9" fill="none" />
+              </g>
+              <rect x="40" y="402" width="440" height="120" fill="#f07a12" />
+              <rect x="40" y="400" width="440" height="4" fill="#d9650a" />
+              <circle class="hk-bub" cx="150" cy="470" r="8" fill="#ffd36b" />
+              <circle class="hk-bub" cx="380" cy="450" r="7" fill="#ffd36b" />
+              <circle class="hk-bub" cx="300" cy="500" r="6" fill="#ffd36b" />
+              <circle class="hk-bub" cx="240" cy="430" r="5" fill="#ffd36b" />
+            </g>
+            <path id="hk-shine" d="M118 120 L436 120 L436 146 L100 146 Z" fill="#a97bff" opacity="0" />
+          </g>
+          <path id="hk-outline" d="M70 155 L105 108 L450 108 L450 348 L366 430 L262 430 L186 492 L186 430 L70 430 Z" fill="none" stroke="#1b1b20" stroke-width="10" stroke-linejoin="round" />
+          <rect x="210" y="170" width="36" height="82" rx="13" fill="#e9e9ec" />
+          <rect x="298" y="170" width="36" height="82" rx="13" fill="#e9e9ec" />
+          <g clip-path="url(#hk-clip)"><path id="hk-lidL" d="M200 160 H256 V200 L200 214 Z" fill="#4a4a52" />
+          <path id="hk-lidR" d="M288 160 H344 V214 L288 200 Z" fill="#4a4a52" /></g>
+          <path id="hk-mouth" d="M246 300 Q272 284 298 300" stroke="#1b1b20" stroke-width="8" fill="none" stroke-linecap="round" />
+          <ellipse id="hk-o" cx="300" cy="296" rx="11" ry="13" fill="#1b1b20" opacity="0" />
+        </svg>
+      </div>
+      <div id="hk-bang">!</div>
+
+      <div id="hk-title"><span id="hk-w1">Juiced</span><span id="hk-w2">Up</span><span id="hk-w3">Twitch</span></div>
+    </div>
+    <div id="hk-flash"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const G = 485;           // character top when standing on the floor (y=820)
+      const DROP = 4.5;
+      const LX = 300, LY = 368;          // logo lockup (visible left edge, top)
+      const TX = 607, TY = 487;          // wordmark position
+
+      // ---------- initial state ----------
+      tl.set("#hk-chr", { x: -340, y: G, rotation: 6, scaleX: 1.04, scaleY: 0.94, transformOrigin: "50% 96%" }, 0);
+      tl.set("#hk-shadow", { x: -310, y: 808, opacity: 1 }, 0);
+      tl.set("#hk-juice", { y: 190 }, 0);
+      tl.set("#hk-straw", { opacity: 0 }, 0);
+      tl.set("#hk-box", { x: 895, y: 625, scale: 1, opacity: 1, transformOrigin: "50% 100%" }, 0);
+      tl.set("#hk-bang", { x: 0, y: 360, scale: 0, opacity: 0, transformOrigin: "50% 100%" }, 0);
+      tl.set(".hk-stage .hk-panel", { rotationY: -16, rotationX: 4, transformOrigin: "0% 50%" }, 0);
+      tl.set(".hk-list", { y: 0 }, 0);
+      tl.set("#hk-title", { x: TX, y: TY }, 0);
+            tl.set("#hk-cam", { scale: 1, x: 0, y: 0, rotation: 0, skewX: 0, filter: "blur(0px)", opacity: 1 }, 0);
+
+      // ---------- camera drift (always moving) ----------
+      tl.to("#hk-cam", { scale: 1.06, x: -20, duration: 4.3, ease: "none" }, 0);
+      tl.to("#hk-lgrey", { y: -230, duration: 7, ease: "none" }, 0);
+      tl.fromTo("#hk-lcolor", { y: 0 }, { y: -90, duration: 0.9, ease: "power2.out", immediateRender: false }, DROP + 0.1);
+
+      // ---------- sad walk 0 → 1.9 ----------
+      const steps = 5, stepT = 0.38, x0 = -340, x1 = 560;
+      tl.to("#hk-chr", { x: x1, duration: steps * stepT, ease: "none" }, 0);
+      tl.to("#hk-shadow", { x: x1 + 30, duration: steps * stepT, ease: "none" }, 0);
+      for (let i = 0; i < steps; i++) {
+        const t = i * stepT;
+        tl.to("#hk-chr", { y: G - 14, scaleY: 0.99, scaleX: 1.0, duration: stepT / 2, ease: "sine.out" }, t);
+        tl.to("#hk-chr", { y: G, scaleY: 0.92, scaleX: 1.06, duration: stepT / 2, ease: "sine.in" }, t + stepT / 2);
+      }
+      // settle, sigh
+      tl.to("#hk-chr", { scaleY: 0.94, scaleX: 1.04, duration: 0.2, ease: "power2.out" }, 1.9);
+
+      // ---------- notices the juice 2.05 ----------
+      tl.to("#hk-chr", { scaleY: 0.84, scaleX: 1.12, rotation: 0, duration: 0.14, ease: "power2.in" }, 2.05);   // anticipation
+      tl.to("#hk-chr", { scaleY: 1.1, scaleX: 0.94, y: G - 34, duration: 0.16, ease: "power3.out" }, 2.19);   // pop up
+      tl.to(["#hk-lidL", "#hk-lidR"], { y: -150, duration: 0.14, ease: "power3.out" }, 2.19);                  // eyes open
+      tl.to("#hk-mouth", { opacity: 0, duration: 0.08 }, 2.19);
+      tl.to("#hk-chr", { scaleY: 1, scaleX: 1, y: G, duration: 0.24, ease: "back.out(2)" }, 2.35);
+      tl.fromTo("#hk-bang", { x: 700, y: 400, scale: 0, opacity: 0 }, { immediateRender: false, scale: 1, opacity: 1, y: 380, duration: 0.2, ease: "back.out(3)" }, 2.2);
+      tl.to("#hk-bang", { opacity: 0, y: 350, duration: 0.15 }, 2.6);
+      tl.to("#hk-box", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, 2.2);
+
+      // ---------- hop to it 2.6 → 2.95 ----------
+      tl.to("#hk-chr", { scaleY: 0.88, scaleX: 1.08, duration: 0.08, ease: "power2.in" }, 2.6);
+      tl.to("#hk-chr", { x: 625, duration: 0.32, ease: "power2.inOut" }, 2.66);
+      tl.to("#hk-chr", { y: G - 70, scaleY: 1.06, scaleX: 0.96, duration: 0.16, ease: "power2.out" }, 2.66);
+      tl.to("#hk-chr", { y: G, scaleY: 0.9, scaleX: 1.08, duration: 0.16, ease: "power2.in" }, 2.82);
+      tl.to("#hk-shadow", { x: 655, duration: 0.32, ease: "power2.inOut" }, 2.66);
+
+      // ---------- lean + slurp 3.0 → 4.15 ----------
+      tl.to("#hk-chr", { rotation: 7, scaleY: 1, scaleX: 1, duration: 0.22, ease: "power2.out" }, 3.0);
+      tl.to("#hk-o", { opacity: 1, duration: 0.08 }, 3.05);
+      tl.to("#hk-juice", { y: 0, duration: 1.05, ease: "power1.inOut" }, 3.1);
+      tl.to("#hk-box", { scaleX: 0.78, scaleY: 0.82, duration: 1.05, ease: "power1.in" }, 3.1);
+      // little gulps
+      for (let i = 0; i < 4; i++) {
+        tl.to("#hk-chr", { scaleY: 1.04, scaleX: 0.97, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.12 + i * 0.26);
+      }
+      tl.to(["#hk-lidL", "#hk-lidR"], { y: -150, duration: 0.3 }, 3.6);
+
+      // box pops, straw jumps onto the character
+      tl.to("#hk-box", { scale: 0, opacity: 0, duration: 0.16, ease: "back.in(2)" }, 4.12);
+      tl.to("#hk-chr", { rotation: 0, duration: 0.16, ease: "power2.out" }, 4.12);
+      tl.to("#hk-o", { opacity: 0, duration: 0.06 }, 4.15);
+      tl.fromTo("#hk-straw", { opacity: 1, x: 120, y: 160, rotation: -40, transformOrigin: "352px 112px" },
+        { immediateRender: false, x: 0, y: 0, rotation: 0, duration: 0.22, ease: "back.out(2)" }, 4.14);
+
+      // anticipation squash
+      tl.to("#hk-chr", { scaleY: 0.8, scaleX: 1.16, duration: 0.14, ease: "power2.in" }, DROP - 0.16);
+      tl.to("#hk-cam", { scale: 1.1, duration: 0.16, ease: "power2.in" }, DROP - 0.16);
+
+      // ---------- THE DROP 4.5 ----------
+      tl.to("#hk-flash", { opacity: 0.9, duration: 0.04 }, DROP);
+      tl.to("#hk-flash", { opacity: 0, duration: 0.4, ease: "power2.out" }, DROP + 0.05);
+      tl.to("#hk-color", { clipPath: "circle(2400px at 800px 650px)", duration: 0.75, ease: "expo.out" }, DROP);
+      tl.to("#hk-body", { fill: "#8f4bff", duration: 0.05 }, DROP);
+      tl.to(["#hk-lidL", "#hk-lidR"], { opacity: 0, duration: 0.05 }, DROP);
+      tl.to("#hk-outline", { stroke: "#2a1a4a", duration: 0.05 }, DROP);
+      tl.to("#hk-shine", { opacity: 1, duration: 0.05 }, DROP);
+      tl.to("#hk-shadow", { opacity: 0, duration: 0.2 }, DROP);
+
+      // character springs up, chat comes alive
+      tl.to("#hk-chr", { x: 560, y: 300, scaleY: 1.12, scaleX: 0.92, duration: 0.42, ease: "expo.out" }, DROP);
+      tl.to("#hk-chr", { scaleY: 1, scaleX: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, DROP + 0.3);
+
+      // camera punch and settle
+      tl.to("#hk-cam", { scale: 1.0, x: 0, rotation: -1, duration: 0.7, ease: "expo.out" }, DROP);
+      tl.to("#hk-cam", { rotation: 0, duration: 0.8, ease: "sine.inOut" }, DROP + 0.7);
+
+      // chat merge chips bump on the beats
+      tl.fromTo("#hk-x1", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, DROP + 0.48);
+      tl.fromTo("#hk-x2", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, DROP + 0.97);
+
+      // chat slides off, logo settles into the lockup
+      tl.to(".hk-stage .hk-panel", { x: 900, duration: 0.5, ease: "power3.in" }, 5.35);
+      tl.to("#hk-chr", { x: LX - 20, y: LY, duration: 0.6, ease: "expo.inOut" }, 5.3);
+
+      // wordmark, one word per beat
+      ["#hk-w1", "#hk-w2", "#hk-w3"].forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out", immediateRender: false }, 5.47 + i * 0.24);
+      });
+      tl.to("#hk-cam", { scale: 1.03, duration: 1.1, ease: "sine.out" }, 5.47);
+
+
+
+      // living juice: wave scrolls forever, slosh on every move, bubbles rise and loop
+      tl.fromTo("#hk-wave", { x: 0 }, { x: 220 * 14, duration: 7, ease: "none",
+        modifiers: { x: (v) => (parseFloat(v) % 220) + "px" } }, 0);
+      tl.fromTo("#hk-wave", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+      [[3.1, 6], [DROP, 14], [5.3, 8]].forEach(([t, a]) => {
+        tl.to("#hk-wave", { y: -a, duration: 0.18, ease: "sine.out" }, t);
+        tl.to("#hk-wave", { y: a * 0.5, duration: 0.3, ease: "sine.inOut" }, t + 0.18);
+        tl.to("#hk-wave", { y: 0, duration: 0.5, ease: "sine.inOut" }, t + 0.48);
+      });
+      document.querySelectorAll("#root .hk-bub").forEach((b, i) => {
+        const rise = +b.getAttribute("cy") - 312, period = 1.7 + i * 0.4;
+        tl.fromTo(b, { y: 0 }, { y: -rise * (7 / period), duration: 7, ease: "none",
+          modifiers: { y: (v) => -((-parseFloat(v)) % rise) + "px" } }, 0);
+      });
+      // animated 7TV emotes (sprite sheets, stepped)
+      [["#hk-s1", 22, 41, 1.64], ["#hk-s4", 22, 41, 1.64], ["#hk-s2", 27, 2, 0.4], ["#hk-s3", 30, 10, 0.3]].forEach(([id, fw, n, cyc]) => {
+        tl.fromTo(id, { x: 0 }, { x: -fw * n * (7 / cyc), duration: 7, ease: "none",
+          modifiers: { x: (v) => -(Math.floor(-parseFloat(v) / fw) % n) * fw + "px" } }, 0);
+      });
+      // ---------- whip exit ----------
+      tl.to("#hk-cam", { x: -340, opacity: 0, filter: "blur(12px)", duration: 0.42, ease: "power3.in" }, 6.56);
+
+      window.__timelines["hook"] = tl;
+    })();
+  </script>
+</template>

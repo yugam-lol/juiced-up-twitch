@@ -1,0 +1,697 @@
+{
+ "pre": [
+  {
+   "eval": "(()=>{document.querySelector('[data-a-target=\"channel-home-tab-Chat\"]').click();return 1})()",
+   "wait": 4000
+  },
+  {
+   "eval": "(()=>{let n=0; document.querySelectorAll('.video-player button[aria-label], .channel-root__player button[aria-label]').forEach(b=>{if(/close|dismiss/i.test(b.getAttribute('aria-label'))){b.click();n++}}); return n})()",
+   "wait": 800
+  },
+  {
+   "eval": "(()=>{const go=()=>{const pl=document.querySelector('.video-player')||document.querySelector('.channel-root__player'); if(!pl) return 'noplayer'; const P=pl.getBoundingClientRect(); const h=[...pl.querySelectorAll('*')].find(e=>e.childElementCount===0&&/^Watch Now$/i.test(e.textContent.trim())); if(!h) return 'none'; let x=h; while(x.parentElement&&x.parentElement!==pl){const r=x.parentElement.getBoundingClientRect(); if(r.width>=P.width*0.97&&r.height>=P.height*0.9) break; x=x.parentElement;} x.style.setProperty('display','none','important'); for(let a=x.parentElement;a&&a!==pl;a=a.parentElement){const c=getComputedStyle(a); if(c.backgroundImage==='none'&&c.backgroundColor!=='rgba(0, 0, 0, 0)') a.style.setProperty('background','transparent','important'); if(+c.opacity<1&&c.backgroundImage==='none') a.style.setProperty('opacity','1','important');} pl.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e); if(/rgba\\(0, 0, 0, 0\\.[1-9]/.test(c.backgroundColor)) e.style.setProperty('background','transparent','important')}); return x.className.slice(0,80)}; window.__hideWN=setInterval(go,250); return go()})()",
+   "wait": 1500
+  },
+  {
+   "eval": "(()=>{const h=[...document.querySelectorAll('p,h2,div')].find(e=>e.textContent.trim()==='Most Recent Video'); const b=h&&h.parentElement&&h.parentElement.querySelector('button'); if(b){b.click();return 1} return 0})()",
+   "wait": 800
+  }
+ ],
+ "out": "../captures/rec/features",
+ "channel": "xqc",
+ "hidePlayer": false,
+ "settings": {
+  "themeId": "twitch",
+  "scope": "chat",
+  "perf": "off",
+  "music": {
+   "name": "kaiyo"
+  },
+  "chat": {
+   "mergeSpam": false,
+   "tameCaps": false,
+   "collapseLong": false,
+   "zebra": false
+  }
+ },
+ "settle": 1000,
+ "setup": [
+  {
+   "eval": "(()=>{sessionStorage.setItem('btc-win', JSON.stringify({\"x\": 300, \"y\": 110, \"w\": 1180, \"h\": 860})); BTC.toggleSettings(); return 1})()",
+   "wait": 4500
+  },
+  {
+   "frameEval": "(()=>{localStorage.setItem('btc2', JSON.stringify({\"themeId\": \"twitch\", \"scope\": \"chat\", \"perf\": \"off\", \"music\": {\"name\": \"kaiyo\"}, \"chat\": {\"mergeSpam\": false, \"tameCaps\": false, \"collapseLong\": false, \"zebra\": false}})); location.reload(); return 1})()",
+   "wait": 3500
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Chat\").click(); return 1})()",
+   "wait": 1200
+  },
+  {
+   "eval": "(()=>{const r=document.querySelector('.btc-win iframe').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()",
+   "keep": "iframe"
+  }
+ ],
+ "dur": 9.21875,
+ "actions": [
+  {
+   "t": 1.15,
+   "say": [
+    {
+     "u": "kaiyo",
+     "c": "#ff4f8b",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.27,
+   "say": [
+    {
+     "u": "mintleaf",
+     "c": "#00c27a",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.39,
+   "say": [
+    {
+     "u": "pixelpat",
+     "c": "#4f8bff",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.51,
+   "say": [
+    {
+     "u": "lumi",
+     "c": "#ff5fae",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.63,
+   "say": [
+    {
+     "u": "bored_guy",
+     "c": "#21c7c7",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.75,
+   "say": [
+    {
+     "u": "noodle",
+     "c": "#ff9a1f",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.87,
+   "say": [
+    {
+     "u": "frostbyte",
+     "c": "#a970ff",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 1.9,
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Merge duplicate spam\"); if(!row) return null; row.scrollIntoView({block:'center',behavior:'smooth'}); return 1})()"
+  },
+  {
+   "t": 1.99,
+   "say": [
+    {
+     "u": "viewer_44",
+     "c": "#ff5a4f",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.11,
+   "say": [
+    {
+     "u": "user4410",
+     "c": "#7cd85a",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.23,
+   "say": [
+    {
+     "u": "sk8rdude",
+     "c": "#ffb84d",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.4,
+   "keep": "f-merge",
+   "settings": {
+    "chat": {
+     "mergeSpam": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Merge duplicate spam\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 2.46,
+   "say": [
+    {
+     "u": "noodle",
+     "c": "#ff9a1f",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.535,
+   "say": [
+    {
+     "u": "frostbyte",
+     "c": "#a970ff",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.61,
+   "say": [
+    {
+     "u": "viewer_44",
+     "c": "#ff5a4f",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.685,
+   "say": [
+    {
+     "u": "user4410",
+     "c": "#7cd85a",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.76,
+   "say": [
+    {
+     "u": "sk8rdude",
+     "c": "#ffb84d",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.835,
+   "say": [
+    {
+     "u": "quietfox",
+     "c": "#64d8ff",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.91,
+   "say": [
+    {
+     "u": "neonmoth",
+     "c": "#e0a0ff",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 2.985,
+   "say": [
+    {
+     "u": "echo_lane",
+     "c": "#ff7a59",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.06,
+   "say": [
+    {
+     "u": "tinyhaze",
+     "c": "#5ee6a8",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.135,
+   "say": [
+    {
+     "u": "anon5512",
+     "c": "#ff8a65",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.21,
+   "say": [
+    {
+     "u": "lurker",
+     "c": "#9ccc65",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.285,
+   "say": [
+    {
+     "u": "kaiyo",
+     "c": "#ff4f8b",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.306,
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Fold long messages\"); if(!row) return null; row.scrollIntoView({block:'center',behavior:'smooth'}); return 1})()"
+  },
+  {
+   "t": 3.36,
+   "say": [
+    {
+     "u": "mintleaf",
+     "c": "#00c27a",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.435,
+   "say": [
+    {
+     "u": "pixelpat",
+     "c": "#4f8bff",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.51,
+   "say": [
+    {
+     "u": "lumi",
+     "c": "#ff5fae",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.585,
+   "say": [
+    {
+     "u": "bored_guy",
+     "c": "#21c7c7",
+     "t": "W"
+    }
+   ]
+  },
+  {
+   "t": 3.806,
+   "keep": "f-fold",
+   "settings": {
+    "chat": {
+     "collapseLong": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Fold long messages\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 3.926,
+   "say": [
+    {
+     "u": "echo_lane",
+     "c": "#ff7a59",
+     "t": "ok so basically what happened was he went left instead of right and then the whole team pushed in and nobody had utility left and then the bomb got planted and honestly we all saw that coming from a mile away but nobody said a single thing in chat and now here we are again"
+    }
+   ]
+  },
+  {
+   "t": 4.356,
+   "say": [
+    {
+     "u": "noodle",
+     "c": "#ff9a1f",
+     "t": "WHY IS EVERYONE SCREAMING"
+    }
+   ]
+  },
+  {
+   "t": 4.606,
+   "say": [
+    {
+     "u": "viewer_44",
+     "c": "#ff5a4f",
+     "t": "BRO THIS IS SO LOUD"
+    }
+   ]
+  },
+  {
+   "t": 4.713,
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Calm the CAPS\"); if(!row) return null; row.scrollIntoView({block:'center',behavior:'smooth'}); return 1})()"
+  },
+  {
+   "t": 4.856,
+   "say": [
+    {
+     "u": "sk8rdude",
+     "c": "#ffb84d",
+     "t": "CHAT CALM DOWN PLEASE"
+    }
+   ]
+  },
+  {
+   "t": 5.213,
+   "keep": "f-caps",
+   "settings": {
+    "chat": {
+     "tameCaps": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Calm the CAPS\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 6.619,
+   "keep": "f-more0",
+   "settings": {
+    "chat": {
+     "zebra": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Striped rows\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 6.853,
+   "keep": "f-more1",
+   "settings": {
+    "chat": {
+     "compact": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Compact chat\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 7.088,
+   "keep": "f-more2",
+   "settings": {
+    "chat": {
+     "hideReplyLine": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Hide \\u201cReplying to\\u201d lines\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 7.322,
+   "keep": "f-more3",
+   "settings": {
+    "qol": {
+     "roleHighlight": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Mark mods, VIPs & the streamer\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  },
+  {
+   "t": 7.556,
+   "keep": "f-more4",
+   "settings": {
+    "qol": {
+     "autoClaim": true
+    }
+   },
+   "frameEval": "(()=>{const row=[...document.querySelectorAll('.row')].find(r=>(r.querySelector('b')||{}).textContent===\"Auto-claim channel points\"); if(!row) return null; const c=row.querySelector('button,input,[role=switch],.sw,.switch')||row.lastElementChild; const r=c.getBoundingClientRect(); const rr=row.getBoundingClientRect(); c.click(); return [r.x,r.y,r.width,r.height,rr.x,rr.y,rr.width,rr.height]})()"
+  }
+ ],
+ "chat": {
+  "pool": [
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "that play was insane PogU"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "chat is moving fast today LULW"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "OMEGALUL"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "no shot HUH"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "he is cooking LETHIMCOOK"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "first time here hi peepoHappy"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "ICANT ICANT"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "clip that HYPERS"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "what did i just watch Aware"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "GIGACHAD"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "chat behave Clueless"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "PogU PogU"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "who is winning modCheck"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "LMFAO"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "catJam"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "hi chat peepoClap"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "the new layout is clean EZ"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "vibePls"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "actually goated GIGACHAD"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "run it back HYPERCLAP"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "chat is so readable now Listening"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "EZ Clap"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "ratJAM"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "he is locked in LockIn"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "W stream HYPERS"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "big brain Aware"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "what song is this Jamgie"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "catJam catJam"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "no way HUH"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "peepoHappy peepoHappy"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "chat speed is crazy OMEGALUL"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "PogU"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "insane aim HYPERS"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "okay that was clean peepoClap"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "he really did that ICANT"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "Clap Clap"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "best stream today COOKING"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "hello from germany peepoHappy"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "chat is cozy Chatting"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "gg EZ"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "ratJAM ratJAM"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "actually so good PogU"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "he heard us Aware"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "lets gooo HYPERCLAP"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "vibePls vibePls"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "first Sadge"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "the timing LULW"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "W chat GIGACHAD"
+   }
+  ],
+  "every": 0.42,
+  "prefill": 26
+ }
+}

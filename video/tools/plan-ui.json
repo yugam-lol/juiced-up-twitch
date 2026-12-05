@@ -1,0 +1,130 @@
+{
+ "out": "../captures/ui",
+ "channel": "typicalgamer",
+ "ext": true,
+ "twitchDark": true,
+ "scale": 2,
+ "settings": {
+  "themeId": "twitch",
+  "scope": "chat",
+  "perf": "off",
+  "music": {
+   "name": "kaiyo"
+  }
+ },
+ "steps": [
+  {
+   "say": [
+    {
+     "u": "kaiyo",
+     "c": "#ff4f8b",
+     "t": "music room is open JUICE-JQ7KMX2P"
+    },
+    {
+     "u": "mintleaf",
+     "c": "#00c27a",
+     "t": "joining catJam"
+    }
+   ],
+   "gap": 300,
+   "wait": 1000
+  },
+  {
+   "eval": "(()=>{const M=BTC.music; M.enter('JQ7KMX2P', true, {cur:{\"id\": \"t1\", \"src\": \"yt\", \"ref\": \"aaaaaaaaaaa\", \"kind\": \"v\", \"title\": \"ANOTR \\u2014 Talk To You (ft. 54 Ultra)\", \"by\": \"kaiyo\", \"thumb\": \"https://jt-assets.invalid/cover-anotr.png\", \"dur\": 214}, playing:true, pos:62, ts:Date.now(), queue:[{\"id\": \"t2\", \"src\": \"yt\", \"ref\": \"bbbbbbbbbbb\", \"kind\": \"v\", \"title\": \"Dua Lipa \\u2014 Go Easy\", \"by\": \"mintleaf\", \"thumb\": \"https://jt-assets.invalid/cover-goeasy.png\", \"dur\": 198}], open:true});\n M.members.set('a',{name:'mintleaf',seen:Date.now()}); M.members.set('b',{name:'pixelpat',seen:Date.now()}); M.members.set('c',{name:'lumi',seen:Date.now()});\n M.frameKind='yt'; M.pinfo={t:62,st:1,d:214}; M.status='live'; M.emit(); const r=(s)=>{const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return [b.x,b.y,b.width,b.height]}; return {mini:r('.jt-mini'), q:r('.jt-qbtn'), w:r('.jt-wbtn')} })()",
+   "wait": 1500
+  },
+  {
+   "shot": "m-mini"
+  },
+  {
+   "click": ".jt-qbtn:not(.jt-wbtn)",
+   "wait": 1500
+  },
+  {
+   "eval": "(()=>{const r=(s)=>{const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return [b.x,b.y,b.width,b.height]}; return {pop:r('.jt-qpop'), mini:r('.jt-mini'), win:r('.btc-win')}})()"
+  },
+  {
+   "shot": "m-pop"
+  },
+  {
+   "eval": "(()=>{const M=BTC.music; M.state.cur={\"id\": \"t2\", \"src\": \"yt\", \"ref\": \"bbbbbbbbbbb\", \"kind\": \"v\", \"title\": \"Dua Lipa \\u2014 Go Easy\", \"by\": \"mintleaf\", \"thumb\": \"https://jt-assets.invalid/cover-goeasy.png\", \"dur\": 198}; M.state.queue=[]; M.pinfo={t:41,st:1,d:198}; M.state.pos=41; M.emit(); return 1})()",
+   "wait": 1200
+  },
+  {
+   "eval": "(()=>{const r=(s)=>{const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return [b.x,b.y,b.width,b.height]}; return {pop:r('.jt-qpop'), mini:r('.jt-mini'), win:r('.btc-win')}})()"
+  },
+  {
+   "shot": "m-pop2"
+  },
+  {
+   "click": ".jt-qbtn:not(.jt-wbtn)",
+   "wait": 600
+  },
+  {
+   "click": ".jt-wbtn",
+   "wait": 1500
+  },
+  {
+   "eval": "(()=>{const r=(s)=>{const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return [b.x,b.y,b.width,b.height]}; return {pop:r('.jt-qpop'), mini:r('.jt-mini'), win:r('.btc-win')}})()"
+  },
+  {
+   "shot": "w-pop"
+  },
+  {
+   "click": ".jt-wbtn",
+   "wait": 500
+  },
+  {
+   "eval": "(()=>{sessionStorage.setItem('btc-win', JSON.stringify({x:300,y:100,w:1320,h:860})); BTC.toggleSettings(); return 1})()",
+   "wait": 5000
+  },
+  {
+   "eval": "(()=>{const r=(s)=>{const e=document.querySelector(s); if(!e) return null; const b=e.getBoundingClientRect(); return [b.x,b.y,b.width,b.height]}; return {pop:r('.jt-qpop'), mini:r('.jt-mini'), win:r('.btc-win')}})()"
+  },
+  {
+   "shot": "d-home"
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Themes\").click(); return 1})()",
+   "wait": 1500
+  },
+  {
+   "shot": "d-themes"
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Chat\").click(); return 1})()",
+   "wait": 1500
+  },
+  {
+   "shot": "d-chat"
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Music\").click(); return 1})()",
+   "wait": 1500
+  },
+  {
+   "shot": "d-music"
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Watch together\").click(); return 1})()",
+   "wait": 1500
+  },
+  {
+   "shot": "d-watch"
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Clutter\").click(); return 1})()",
+   "wait": 1500
+  },
+  {
+   "shot": "d-clutter"
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Updates\").click(); return 1})()",
+   "wait": 1500
+  },
+  {
+   "shot": "d-updates"
+  }
+ ]
+}

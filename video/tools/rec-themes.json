@@ -1,0 +1,481 @@
+{
+ "pre": [
+  {
+   "eval": "(()=>{document.querySelector('[data-a-target=\"channel-home-tab-Chat\"]').click();return 1})()",
+   "wait": 4000
+  },
+  {
+   "eval": "(()=>{let n=0; document.querySelectorAll('.video-player button[aria-label], .channel-root__player button[aria-label]').forEach(b=>{if(/close|dismiss/i.test(b.getAttribute('aria-label'))){b.click();n++}}); return n})()",
+   "wait": 800
+  },
+  {
+   "eval": "(()=>{const go=()=>{const pl=document.querySelector('.video-player')||document.querySelector('.channel-root__player'); if(!pl) return 'noplayer'; const P=pl.getBoundingClientRect(); const h=[...pl.querySelectorAll('*')].find(e=>e.childElementCount===0&&/^Watch Now$/i.test(e.textContent.trim())); if(!h) return 'none'; let x=h; while(x.parentElement&&x.parentElement!==pl){const r=x.parentElement.getBoundingClientRect(); if(r.width>=P.width*0.97&&r.height>=P.height*0.9) break; x=x.parentElement;} x.style.setProperty('display','none','important'); for(let a=x.parentElement;a&&a!==pl;a=a.parentElement){const c=getComputedStyle(a); if(c.backgroundImage==='none'&&c.backgroundColor!=='rgba(0, 0, 0, 0)') a.style.setProperty('background','transparent','important'); if(+c.opacity<1&&c.backgroundImage==='none') a.style.setProperty('opacity','1','important');} pl.querySelectorAll('*').forEach(e=>{const c=getComputedStyle(e); if(/rgba\\(0, 0, 0, 0\\.[1-9]/.test(c.backgroundColor)) e.style.setProperty('background','transparent','important')}); return x.className.slice(0,80)}; window.__hideWN=setInterval(go,250); return go()})()",
+   "wait": 1500
+  },
+  {
+   "eval": "(()=>{const h=[...document.querySelectorAll('p,h2,div')].find(e=>e.textContent.trim()==='Most Recent Video'); const b=h&&h.parentElement&&h.parentElement.querySelector('button'); if(b){b.click();return 1} return 0})()",
+   "wait": 800
+  }
+ ],
+ "out": "../captures/rec/themes",
+ "channel": "xqc",
+ "hidePlayer": false,
+ "settings": {
+  "themeId": "twitch",
+  "scope": "whole",
+  "perf": "off",
+  "music": {
+   "name": "kaiyo"
+  },
+  "chat": {
+   "mergeSpam": false
+  }
+ },
+ "settle": 1500,
+ "setup": [
+  {
+   "eval": "(()=>{sessionStorage.setItem('btc-win', JSON.stringify({\"x\": 400, \"y\": 150, \"w\": 980, \"h\": 740})); BTC.toggleSettings(); return 1})()",
+   "wait": 4500
+  },
+  {
+   "frameEval": "(()=>{localStorage.setItem('btc2', JSON.stringify({\"themeId\": \"twitch\", \"scope\": \"whole\", \"perf\": \"off\", \"music\": {\"name\": \"kaiyo\"}, \"chat\": {\"mergeSpam\": false}})); location.reload(); return 1})()",
+   "wait": 3500
+  },
+  {
+   "frameEval": "(()=>{[...document.querySelectorAll('#nav .nav-item')].find(b=>b.textContent.trim()===\"Themes\").click(); return 1})()",
+   "wait": 1200
+  },
+  {
+   "eval": "(()=>{const r=document.querySelector('.btc-win iframe').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()",
+   "keep": "iframe"
+  }
+ ],
+ "dur": 10.5,
+ "actions": [
+  {
+   "t": 1.2,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Lofi Room\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 2.0,
+   "keep": "card-lofi",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Lofi Room\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "lofi"
+   }
+  },
+  {
+   "t": 2.138,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Christmas\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 2.938,
+   "keep": "card-christmas",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Christmas\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "christmas"
+   }
+  },
+  {
+   "t": 3.075,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Interlinked\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 3.875,
+   "keep": "card-interlinked",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Interlinked\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "interlinked"
+   }
+  },
+  {
+   "t": 4.013,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Stargazer\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 4.812,
+   "keep": "card-stargazer",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Stargazer\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "stargazer"
+   }
+  },
+  {
+   "t": 4.95,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Cinema\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 5.75,
+   "keep": "card-cinema",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Cinema\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "cinema"
+   }
+  },
+  {
+   "t": 5.888,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Mosaic\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 6.688,
+   "keep": "card-mosaic",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Mosaic\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "mosaic"
+   }
+  },
+  {
+   "t": 6.825,
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Fireside\"); const sc=(e)=>{for(let p=e.parentElement;p;p=p.parentElement){const o=getComputedStyle(p).overflowY; if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight+2) return p;} return document.scrollingElement;}; const c=sc(b); const cr=c===document.scrollingElement?{top:0,height:innerHeight}:c.getBoundingClientRect(); const r=b.getBoundingClientRect(); const from=c.scrollTop; const to=Math.max(0,Math.min(c.scrollHeight-c.clientHeight, from+(r.top+r.height/2)-(cr.top+cr.height/2))); const t0=performance.now(); const D=700; const st=()=>{const k=Math.min(1,(performance.now()-t0)/D); const e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; c.scrollTop=from+(to-from)*e; if(k<1) requestAnimationFrame(st)}; st(); return [from,to]})()"
+  },
+  {
+   "t": 7.625,
+   "keep": "card-fireside",
+   "frameEval": "(()=>{const b=[...document.querySelectorAll('button.theme')].find(b=>b.querySelector('.theme-text b').textContent.trim()===\"Fireside\"); b.click(); const r=b.getBoundingClientRect(); return [r.x,r.y,r.width,r.height]})()",
+   "settings": {
+    "themeId": "fireside"
+   }
+  }
+ ],
+ "chat": {
+  "pool": [
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "chat looks so good now peepoHappy"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "which theme is this"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "the lofi one is so cozy"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "the rain in the window omg"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "vibePls"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "EZ Clap"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "switch it again"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "stargazer next"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "W"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "christmas lights LETS GO"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "snow in chat is crazy"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "interlinked is so clean"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "catJam"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "how many themes are there"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "32 of them KEKW"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "fireside is cozy"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "peepoHappy"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "no way this is twitch"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "W extension"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "that play was insane PogU"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "chat is moving fast today LULW"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "OMEGALUL"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "no shot HUH"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "he is cooking LETHIMCOOK"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "first time here hi peepoHappy"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "ICANT ICANT"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "clip that HYPERS"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "what did i just watch Aware"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "GIGACHAD"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "chat behave Clueless"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "PogU PogU"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "who is winning modCheck"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "LMFAO"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "catJam"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "hi chat peepoClap"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "the new layout is clean EZ"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "vibePls"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "actually goated GIGACHAD"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "run it back HYPERCLAP"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "chat is so readable now Listening"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "EZ Clap"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "ratJAM"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "he is locked in LockIn"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "W stream HYPERS"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "big brain Aware"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "what song is this Jamgie"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "catJam catJam"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "no way HUH"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "peepoHappy peepoHappy"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "chat speed is crazy OMEGALUL"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "PogU"
+   },
+   {
+    "u": "kaiyo",
+    "c": "#ff4f8b",
+    "t": "insane aim HYPERS"
+   },
+   {
+    "u": "mintleaf",
+    "c": "#00c27a",
+    "t": "okay that was clean peepoClap"
+   },
+   {
+    "u": "pixelpat",
+    "c": "#4f8bff",
+    "t": "he really did that ICANT"
+   },
+   {
+    "u": "frostbyte",
+    "c": "#a970ff",
+    "t": "Clap Clap"
+   },
+   {
+    "u": "lumi",
+    "c": "#ff5fae",
+    "t": "best stream today COOKING"
+   },
+   {
+    "u": "bored_guy",
+    "c": "#21c7c7",
+    "t": "hello from germany peepoHappy"
+   },
+   {
+    "u": "viewer_44",
+    "c": "#ff5a4f",
+    "t": "chat is cozy Chatting"
+   },
+   {
+    "u": "user4410",
+    "c": "#7cd85a",
+    "t": "gg EZ"
+   },
+   {
+    "u": "noodle",
+    "c": "#ff9a1f",
+    "t": "ratJAM ratJAM"
+   },
+   {
+    "u": "sk8rdude",
+    "c": "#ffb84d",
+    "t": "actually so good PogU"
+   },
+   {
+    "u": "quietfox",
+    "c": "#64d8ff",
+    "t": "he heard us Aware"
+   },
+   {
+    "u": "neonmoth",
+    "c": "#e0a0ff",
+    "t": "lets gooo HYPERCLAP"
+   },
+   {
+    "u": "echo_lane",
+    "c": "#ff7a59",
+    "t": "vibePls vibePls"
+   },
+   {
+    "u": "tinyhaze",
+    "c": "#5ee6a8",
+    "t": "first Sadge"
+   },
+   {
+    "u": "anon5512",
+    "c": "#ff8a65",
+    "t": "the timing LULW"
+   },
+   {
+    "u": "lurker",
+    "c": "#9ccc65",
+    "t": "W chat GIGACHAD"
+   }
+  ],
+  "every": 0.42,
+  "prefill": 19
+ }
+}

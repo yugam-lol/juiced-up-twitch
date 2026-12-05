@@ -1,0 +1,99 @@
+{
+ "out": "../captures/themes",
+ "channel": "typicalgamer",
+ "ext": true,
+ "twitchDark": true,
+ "settings": {
+  "themeId": "lofi",
+  "scope": "chat",
+  "perf": "off"
+ },
+ "steps": [
+  {
+   "say": [
+    {
+     "u": "kaiyo",
+     "c": "#ff4f8b",
+     "t": "chat looks so good now peepoHappy"
+    },
+    {
+     "u": "mintleaf",
+     "c": "#00c27a",
+     "t": "which theme is this"
+    },
+    {
+     "u": "pixelpat",
+     "c": "#4f8bff",
+     "t": "the lofi one is so cozy"
+    },
+    {
+     "u": "noodle",
+     "c": "#ff9a1f",
+     "t": "W"
+    },
+    {
+     "u": "noodle",
+     "c": "#ff9a1f",
+     "t": "W"
+    },
+    {
+     "u": "frostbyte",
+     "c": "#a970ff",
+     "t": "the rain in the window omg"
+    },
+    {
+     "u": "lumi",
+     "c": "#ff5fae",
+     "t": "vibePls"
+    },
+    {
+     "u": "bored_guy",
+     "c": "#21c7c7",
+     "t": "EZ Clap"
+    },
+    {
+     "u": "viewer_44",
+     "c": "#ff5a4f",
+     "t": "switch it again"
+    },
+    {
+     "u": "user4410",
+     "c": "#7cd85a",
+     "t": "stargazer next AYAYA"
+    },
+    {
+     "u": "kaiyo",
+     "c": "#ff4f8b",
+     "t": "PepePls"
+    },
+    {
+     "u": "anon5512",
+     "c": "#ffb84d",
+     "t": "so clean"
+    }
+   ],
+   "gap": 150,
+   "wait": 2500
+  },
+  {
+   "settings": {
+    "themeId": "lofi"
+   },
+   "wait": 2500
+  },
+  {
+   "shot": "theme-lofi"
+  },
+  {
+   "settings": {
+    "themeId": "stargazer"
+   },
+   "wait": 2500
+  },
+  {
+   "shot": "theme-stargazer"
+  }
+ ],
+ "scale": 2,
+ "css": ".btc-scene-cv { opacity: .6 !important; } html.btc-scene body .stream-chat.stream-chat.stream-chat { background: transparent !important; }"
+}

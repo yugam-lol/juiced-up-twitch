@@ -1,0 +1,144 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #f7f7f8; font-family: "Inter", sans-serif; }
+    #mu-cam { position: absolute; inset: 0; transform-origin: 40% 50%; }
+    #mu-popstage { position: absolute; left: 180px; top: 88px; width: 510px; height: 903px; perspective: 1800px; }
+    #mu-pop { position: absolute; inset: 0; }
+    #mu-pop img { position: absolute; left: 0; top: 0; width: 510px; border-radius: 14px; box-shadow: 0 40px 90px rgba(14,14,16,.28), 0 0 0 1px rgba(14,14,16,.08); }
+    #mu-p1 { height: 903px; }
+    #mu-p2 { height: 792px; opacity: 0; }
+    #mu-hover { position: absolute; left: 14px; top: 302px; width: 480px; height: 52px; border-radius: 8px; background: rgba(255,255,255,.09); opacity: 0; }
+    #mu-flash { position: absolute; left: 0; top: 0; width: 510px; height: 160px; border-radius: 14px; background: #fff; opacity: 0; }
+
+    #mu-title { position: absolute; left: 1000px; top: 360px; width: 780px; }
+    #mu-title h2 { font-size: 88px; font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: #0e0e10; }
+    #mu-title p { margin-top: 26px; font-size: 34px; line-height: 1.35; color: #6b6b76; }
+
+    #mu-chatstage { position: absolute; left: 1000px; top: 100px; width: 760px; height: 880px; perspective: 2000px; }
+    #mu-chat { position: absolute; inset: 0; border-radius: 16px; overflow: hidden; background: #18181b; display: flex; flex-direction: column;
+      box-shadow: 0 40px 90px rgba(14,14,16,.28), 0 0 0 1px rgba(14,14,16,.08); }
+    .mu-head { height: 70px; flex: none; display: flex; align-items: center; justify-content: center; color: #efeff1; font-size: 21px; font-weight: 600;
+      border-bottom: 1px solid #2f2f35; }
+    #mu-area { position: relative; flex: 1; overflow: hidden; }
+    #mu-list { position: absolute; left: 0; right: 0; top: 0; }
+    .mu-row { height: 62px; line-height: 62px; padding: 0 26px; white-space: nowrap; overflow: hidden; color: #efeff1; font-size: 24px; }
+    .mu-row b { font-weight: 700; }
+    .mu-e { height: 44px; width: auto; vertical-align: middle; margin: -6px 0; }
+    .mu-spr { height: 44px; overflow: hidden; position: relative; display: inline-block; vertical-align: middle; margin: -6px 0; }
+    .mu-spr img { position: absolute; left: 0; top: 0; height: 44px; }
+    .mu-stack { display: inline-block; vertical-align: middle; line-height: 1.4; padding: 1px 12px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07);
+      color: #c8c8d0; font-family: "JetBrains Mono", monospace; font-size: 18px; }
+    .mu-join { vertical-align: middle; border: 0; border-radius: 6px; padding: 4px 12px; background: rgba(145,71,255,.22); color: #c9a6ff; font: 600 18px "Inter", sans-serif; }
+    .mu-input { height: 84px; flex: none; padding: 14px 18px; border-top: 1px solid #26262c; }
+    .mu-input div { height: 54px; border-radius: 8px; background: #2f2f35; color: #8b8b96; font-size: 20px; display: flex; align-items: center; padding: 0 16px; }
+
+    #mu-cursor { position: absolute; left: 0; top: 0; width: 54px; height: 54px; filter: drop-shadow(0 6px 14px rgba(14,14,16,.35)) drop-shadow(0 0 22px rgba(145,71,255,.55)); }
+    #mu-ripple { position: absolute; left: 0; top: 0; width: 80px; height: 80px; margin: -40px 0 0 -40px; border-radius: 50%; border: 4px solid #9147ff; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="music" data-width="1920" data-height="1080" data-layout-allow-overlap data-layout-allow-overflow>
+    <div id="mu-cam">
+      <div id="mu-popstage"><div id="mu-pop">
+        <img id="mu-p1" src="assets/ui/m-pop.png" alt="Music room, ANOTR playing" />
+        <img id="mu-p2" src="assets/ui/m-pop2.png" alt="Music room, Go Easy playing" />
+        <div id="mu-hover"></div>
+        <div id="mu-flash"></div>
+      </div></div>
+
+      <div id="mu-title"><h2>Listen together.</h2><p>Start a room. Everyone in chat hears the same song at the same second.</p></div>
+
+      <div id="mu-chatstage"><div id="mu-chat">
+        <div class="mu-head">Stream Chat</div>
+        <div id="mu-area"><div id="mu-list">
+{{ROWS}}
+        </div></div>
+        <div class="mu-input"><div>Send a message</div></div>
+      </div></div>
+
+      <div id="mu-ripple"></div>
+      <svg id="mu-cursor" viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.6 15.2 L11.6 21.6 L14.6 20.2 L11.6 13.9 L18 13.9 Z" fill="#fff" stroke="#0e0e10" stroke-width="1.4" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const SW = {{SW}}, GB = {{GB}};
+      const ROWT = {{ROWTIMES}};
+      const MERGES = {{MERGES}};
+      const RH = 62, AREA = 880 - 70 - 84;
+
+      // ---- entrance (whip in from the right)
+      tl.fromTo("#mu-cam", { x: 800, filter: "blur(16px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+      tl.fromTo("#mu-pop", { rotationY: 22, rotationX: 4, z: -120 }, { rotationY: 9, rotationX: 2, z: 0, duration: 1.1, ease: "expo.out" }, 0);
+      tl.to("#mu-pop", { rotationY: 4, rotationX: 0, duration: 8, ease: "sine.inOut" }, 1.1);
+      tl.fromTo("#mu-title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, 0.15);
+      tl.fromTo("#mu-cam", { scale: 1.06 }, { scale: 1.1, duration: 10, ease: "none", immediateRender: false }, 0.45);
+      tl.set("#mu-cam", { scale: 1.06 }, 0);
+
+      // ---- cursor glides to "Up next: Dua Lipa — Go Easy", clicks on the beat
+      const TX = 180 + 215 * 0.75, TY = 88 + 437 * 0.75;
+      tl.fromTo("#mu-cursor", { x: 1500, y: 1150, scale: 1 }, { x: TX - 6, y: TY - 4, duration: 1.05, ease: "expo.inOut" }, 0.45);
+      tl.to("#mu-hover", { opacity: 1, duration: 0.12 }, 1.4);
+      tl.to("#mu-cursor", { scale: 0.82, duration: 0.08, ease: "power2.in", transformOrigin: "20% 10%" }, SW - 0.08);
+      tl.to("#mu-cursor", { scale: 1, duration: 0.25, ease: "back.out(3)" }, SW);
+      tl.fromTo("#mu-ripple", { x: TX, y: TY, scale: 0.3, opacity: 0.9 }, { scale: 2.2, opacity: 0, duration: 0.55, ease: "expo.out", immediateRender: false }, SW);
+      tl.set("#mu-ripple", { x: TX, y: TY }, 0);
+
+      // ---- the switch: Go Easy takes over
+      tl.to("#mu-hover", { opacity: 0, duration: 0.05 }, SW);
+      tl.set("#mu-p2", { opacity: 1 }, SW);
+      tl.set("#mu-p1", { opacity: 0 }, SW);
+      tl.fromTo("#mu-flash", { opacity: 0.0 }, { opacity: 0.55, duration: 0.04, yoyo: true, repeat: 1, immediateRender: false }, SW);
+      tl.fromTo("#mu-pop", { scale: 1 }, { scale: 1.035, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, SW);
+      tl.to("#mu-cursor", { x: 980, y: 1000, opacity: 0, duration: 0.8, ease: "power2.in" }, SW + 0.5);
+      tl.to("#mu-title", { opacity: 0, x: 60, duration: 0.1, ease: "power2.in" }, SW - 0.04);
+      tl.fromTo("#mu-chat", { x: 900, rotationY: -24, opacity: 1 }, { x: 0, rotationY: -6, duration: 0.55, ease: "expo.out" }, SW + 0.07);
+      tl.to("#mu-chat", { rotationY: -2, duration: 7, ease: "sine.inOut" }, SW + 0.6);
+      tl.set("#mu-chat", { x: 900 }, 0);
+      // pulse on Go Easy beats
+      for (let k = 0; k < 11; k++) {
+        tl.fromTo("#mu-cam", { y: 0 }, { y: -5, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, SW + k * GB);
+      }
+
+      // ---- chat: rows push up, bottom-anchored
+      let shown = ROWT.filter((t) => t === null).length;
+      const listY = (n) => AREA - n * RH - 6;
+      tl.set("#mu-list", { y: listY(shown) }, 0);
+      document.querySelectorAll("#root .mu-row").forEach((r, i) => {
+        const t = ROWT[i];
+        if (t === null) return;
+        shown += 1;
+        tl.to("#mu-list", { y: listY(shown), duration: 0.18, ease: "power2.out" }, t);
+        tl.fromTo(r, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+        tl.set(r, { opacity: 0 }, 0);
+      });
+
+      // merge counters climb (text is a pure function of time, so seeking anywhere is exact)
+      const clock = { t: 0 };
+      const els = Object.fromEntries(Object.keys(MERGES).map((k) => [k, document.querySelector("#mu-k-" + k)]));
+      const paint = () => {
+        for (const [key, steps] of Object.entries(MERGES)) {
+          let n = 1; for (const [t, c] of steps) { if (t <= clock.t + 1e-6) n = c; else break; }
+          els[key].textContent = "×" + n;
+          els[key].style.visibility = n > 1 ? "visible" : "hidden";
+        }
+      };
+      tl.fromTo(clock, { t: 0 }, { t: 10.5, duration: 10.5, ease: "none", onUpdate: paint, immediateRender: true }, 0);
+      Object.entries(MERGES).forEach(([key, steps]) => steps.forEach(([t]) =>
+        tl.fromTo(els[key], { scale: 1.35 }, { scale: 1, duration: 0.14, ease: "power2.out", immediateRender: false }, t)));
+
+      // animated 7TV emotes: frame = floor(time / frameDur) mod n
+      document.querySelectorAll("#root .mu-spr img").forEach((img) => {
+        const n = +img.dataset.n, cyc = +img.dataset.cyc, fw = +img.dataset.fw;
+        tl.fromTo(img, { x: 0 }, { x: -fw * n * (10.5 / cyc), duration: 10.5, ease: "none",
+          modifiers: { x: (v) => -(Math.floor(-parseFloat(v) / fw) % n) * fw + "px" } }, 0);
+      });
+
+      // ---- exit
+      tl.to("#mu-cam", { x: -1600, filter: "blur(18px)", duration: 0.42, ease: "power3.in" }, 10.08);
+
+      window.__timelines["music"] = tl;
+    })();
+  </script>
+</template>
