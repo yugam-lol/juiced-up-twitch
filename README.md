@@ -5,14 +5,16 @@
 # Juiced Up Twitch
 
 **Make Twitch look and feel the way you want.**<br/>
-32+ themes · a smarter chat · listen-together music rooms · one dashboard for all of it.
+32+ themes · a smarter chat · listen-together music rooms · watch parties · one dashboard for all of it.
 
 [![Version](https://img.shields.io/badge/version-1.2.0-8f4bff?style=for-the-badge)](https://github.com/yugam-lol/juiced-up-twitch/releases/latest)
 [![Download](https://img.shields.io/badge/download-latest%20release-ff8d1f?style=for-the-badge&logo=github)](https://github.com/yugam-lol/juiced-up-twitch/releases/latest)
-[![Works with 7TV](https://img.shields.io/badge/works%20with-7TV-29b6f6?style=for-the-badge)](https://7tv.app)
+[![Compatible](https://img.shields.io/badge/compatible%20with-7TV%20·%20BTTV%20·%20FFZ-29b6f6?style=for-the-badge)](#-faq)
 [![License](https://img.shields.io/badge/license-all%20rights%20reserved-ff5d8f?style=for-the-badge)](LICENSE)
 
-<img src=".github/media/t-christmas.jpg" width="900" alt="Twitch with the Christmas theme" />
+<img src=".github/media/demo.gif" width="900" alt="Juiced Up Twitch in action" />
+
+<sub>Screenshots and GIFs are compressed for GitHub. It looks a lot better in your browser.</sub>
 
 </div>
 
@@ -24,6 +26,7 @@
   - [Themes](#-themes)
   - [A better chat](#-a-better-chat)
   - [Listen together](#-listen-together)
+  - [Watch parties](#-watch-parties)
   - [The dashboard](#-the-dashboard)
 - [Install](#-install)
 - [How to use it](#-how-to-use-it)
@@ -50,6 +53,8 @@
 | **Stream colour** | Ambient, Tint (they follow the colours of the stream) |
 | **Scenes** | Stargazer, Lo-fi, Interlinked, Watcher, Topo, Mosaic, Dither |
 | **Seasonal** | Christmas, Candy Cane, Silent Night, Fireside |
+
+<p align="center"><img src=".github/media/t-christmas.jpg" /><br /><b>Christmas</b></p>
 
 <table>
   <tr>
@@ -83,6 +88,17 @@ Start a music room, invite chat with one click, and everyone hears **the same so
 - **Public jams** that anyone watching the channel can join.
 - **Invite chat** types the room code into chat for you. Viewers with the extension get a *Join* button.
 - Volume can dip automatically when the streamer talks.
+
+### 🍿 Watch parties
+
+Watch YouTube videos **in sync** with chat, right where the stream would be.
+
+<p align="center"><img src=".github/media/w-party.jpg" width="900" alt="A watch party playing in the stream area of an offline channel" /></p>
+
+- Start one from the dashboard (**Watch together** → **Start a watch party**) and paste a YouTube link.
+- On an **offline** channel the video fills the stream area. Anyone else in the room sees the same frame at the same time.
+- YouTube-style controls, keyboard shortcuts and quality settings. The host controls play, pause and seeking; everyone controls their own volume.
+- It never covers a live stream. Anywhere else it plays as audio only, and leaving the channel ends the party.
 
 ### 🧩 The dashboard
 
@@ -120,13 +136,14 @@ Works in Chrome, Edge, Brave, Opera and other Chromium browsers.
 3. Pick a theme in **Themes**. Choose *Chat only* or *All of Twitch* at the top.
 4. Turn features on and off in **Chat**, **Filters**, **Clutter** and the rest.
 5. For music, click the **♫** button in the top bar → **Start a room** or **Start a public jam** → **Invite chat**.
+6. For a watch party, go to an offline channel → dashboard → **Watch together** → **Start a watch party**, then paste a YouTube link.
 
 ## ⚙️ How it works
 
-- **Runs on top of Twitch.** The extension adds its own styles and scripts to twitch.tv. It doesn't replace Twitch's chat, so it works alongside 7TV and doesn't break when Twitch updates.
+- **Runs on top of Twitch.** The extension adds its own styles and scripts to twitch.tv. It doesn't replace Twitch's chat, so it's compatible with 7TV, BetterTTV, FrankerFaceZ and other Twitch extensions.
 - **Themes** are sets of colours, fonts and backdrops. Scene themes draw their animation on a lightweight layer behind the page. *Stream colour* themes sample the video into a tiny 48×27 image every few seconds, so they cost almost nothing.
 - **Emotes** come from the channel's 7TV, BTTV and FFZ sets plus their globals, and any emote seen in chat.
-- **Music rooms:** the host's player is the source of truth. It sends the current song, position and time through a small relay, and everyone else's player stays in sync with it. The room code is the address of the room.
+- **Music rooms and watch parties:** the host's player is the source of truth. It sends the current song or video, position and time through a small relay, and everyone else's player stays in sync with it. The room code is the address of the room.
 - **Settings** are saved in your browser. They can also back up to Chrome sync so they follow you to other PCs.
 
 ## 🔒 Privacy
@@ -139,8 +156,8 @@ Works in Chrome, Edge, Brave, Opera and other Chromium browsers.
 ## ❓ FAQ
 
 <details>
-<summary><b>Does it work with 7TV / BTTV / FFZ?</b></summary>
-Yes. It's built to run alongside 7TV, and it reads 7TV, BTTV and FFZ emotes for suggestions.
+<summary><b>Is it compatible with 7TV, BetterTTV or FrankerFaceZ?</b></summary>
+Yes. It runs alongside other Twitch extensions like 7TV, BetterTTV and FrankerFaceZ, and it reads their emotes for suggestions.
 </details>
 
 <details>
