@@ -5,15 +5,16 @@
 # Juiced Up Twitch
 
 **Themes, filters, music rooms and a pile of quality-of-life upgrades for Twitch.**<br/>
-Works alongside 7TV. Free and open source.
+Works alongside 7TV. Free to use.
 
 ![Version](https://img.shields.io/badge/version-1.2.0-8f4bff?style=flat-square)
 ![Chrome](https://img.shields.io/badge/Chrome-extension-ff8d1f?style=flat-square&logo=googlechrome&logoColor=white)
+![License](https://img.shields.io/badge/license-All%20rights%20reserved-ff5d8f?style=flat-square)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-0e0e10?style=flat-square)
 
 <img src=".github/media/demo.gif" width="760" alt="Juiced Up Twitch demo" />
 
-**[▶ Watch the full release video](juiced-up-twitch.mp4)** · **[Install](#install)**
+**[▶ Watch the full release video](https://github.com/yugam-lol/juiced-up-twitch/releases/latest)** · **[Install](#install)**
 
 </div>
 
@@ -57,10 +58,11 @@ Every setting in one place: chat, themes, filters, clutter, appearance, watch to
 
 ## Install
 
-1. **[Download the ZIP](https://github.com/yugam-lol/juiced-up-twitch/archive/refs/heads/main.zip)** and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode** (top right).
-3. Click **Load unpacked** and select the `extension` folder.
-4. Open Twitch. Click the extension icon to open the dashboard.
+1. Go to **[Releases](https://github.com/yugam-lol/juiced-up-twitch/releases/latest)** and download `juiced-up-twitch-v1.2.0.zip`.
+2. Unzip it.
+3. Open `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the unzipped folder.
+5. Open Twitch and click the extension icon to open the dashboard.
 
 ## Repo layout
 
@@ -69,5 +71,9 @@ Every setting in one place: chat, themes, filters, clutter, appearance, watch to
 | `extension/` | The extension source (Manifest V3) |
 | `video/` | The [HyperFrames](https://hyperframes.heygen.com) project used to make the release video |
 | `juiced-up-twitch.mp4` | The release video |
+
+## License
+
+© 2026 yugam-lol. **All rights reserved.** Free for personal use; no copying, modifying, redistributing or re-uploading without permission. See [LICENSE](LICENSE).
 
 <div align="center"><sub>Not affiliated with Twitch.</sub></div>
